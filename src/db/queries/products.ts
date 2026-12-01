@@ -20,6 +20,7 @@ const VALID_CATEGORIES = new Set<ProductCategory>([
 const VALID_VISUALS = new Set<ProductVisualKind>([
   'dumbbell-photo',
   'apparel-photo',
+  'kettlebell-photo',
   'belt-svg',
   'shaker-svg',
   'bands-svg',

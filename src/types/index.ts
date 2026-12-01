@@ -44,6 +44,7 @@ export type ProductCategory =
 export type ProductVisualKind =
   | 'dumbbell-photo'
   | 'apparel-photo'
+  | 'kettlebell-photo'
   | 'belt-svg'
   | 'shaker-svg'
   | 'bands-svg'
@@ -180,6 +181,7 @@ export interface Trainer {
   certifications: string[];
   bio: LocalizedString;
   usePortraitPhoto: boolean;
+  photoKey?: 'trainer' | 'trainerElena' | 'trainerMarcus' | 'trainerLayla';
   initials: string;
   accentHue: string;
 }
@@ -215,7 +217,19 @@ export interface MediaItem {
   caption: LocalizedString;
   aspect: 'landscape' | 'portrait' | 'square';
   sourceType: 'photo' | 'vector';
-  photoKey?: 'hero' | 'strength' | 'recovery' | 'dumbbell' | 'apparel' | 'trainer';
+  photoKey?:
+    | 'hero'
+    | 'strength'
+    | 'recovery'
+    | 'dumbbell'
+    | 'apparel'
+    | 'belt'
+    | 'shaker'
+    | 'bands'
+    | 'glovesWraps'
+    | 'mat'
+    | 'kettlebell'
+    | 'trainer';
   durationLabel?: string;
 }
 

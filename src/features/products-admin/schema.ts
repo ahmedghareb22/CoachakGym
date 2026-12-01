@@ -14,6 +14,7 @@ export const PRODUCT_CATEGORIES = [
 export const PRODUCT_VISUAL_KINDS = [
   'dumbbell-photo',
   'apparel-photo',
+  'kettlebell-photo',
   'belt-svg',
   'shaker-svg',
   'bands-svg',

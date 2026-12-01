@@ -67,20 +67,19 @@ export async function ensureDbTables(client: Client): Promise<void> {
   await client.batch(SCHEMA_STATEMENTS, 'write');
 }
 
-export async function seedInitialData(
+const CATALOG_V2_IDS = new Set([
+  'prod-cast-kettlebell',
+  'prod-compression-tee',
+  'prod-quicklock-belt',
+  'prod-obsidian-flask',
+]);
+
+async function insertSeedProducts(
   db: LibSQLDatabase<typeof schema>,
-  options: { onlyIfEmpty?: boolean } = {}
-): Promise<void> {
-  if (options.onlyIfEmpty) {
-    const existing = await db.select({ id: schema.productsTable.id }).from(schema.productsTable).limit(1);
-    if (existing.length > 0) {
-      return;
-    }
-  }
-
-  const now = new Date().toISOString();
-
-  for (const item of staticProducts) {
+  items: typeof staticProducts,
+  now: string
+) {
+  for (const item of items) {
     await db
       .insert(schema.productsTable)
       .values({
@@ -120,11 +119,38 @@ export async function seedInitialData(
       })
       .onConflictDoNothing({ target: schema.productsTable.slug });
   }
+}
+
+export async function seedInitialData(
+  db: LibSQLDatabase<typeof schema>,
+  options: { onlyIfEmpty?: boolean } = {}
+): Promise<void> {
+  const now = new Date().toISOString();
+
+  if (options.onlyIfEmpty) {
+    const existing = await db.select({ id: schema.productsTable.id }).from(schema.productsTable).limit(1);
+    if (existing.length > 0) {
+      const existingSettings = await db.select().from(schema.settingsTable);
+      const seededV2 = existingSettings.some((s) => s.key === 'catalog_v2_seeded');
+      if (!seededV2) {
+        const v2Products = staticProducts.filter((item) => CATALOG_V2_IDS.has(item.id));
+        await insertSeedProducts(db, v2Products, now);
+        await db
+          .insert(schema.settingsTable)
+          .values({ key: 'catalog_v2_seeded', value: '1', updated_at: now })
+          .onConflictDoNothing({ target: schema.settingsTable.key });
+      }
+      return;
+    }
+  }
+
+  await insertSeedProducts(db, staticProducts, now);
 
   const defaultSettings: Array<{ key: string; value: string }> = [
     { key: 'telegram_notifications_enabled', value: 'true' },
     { key: 'shipping_fee', value: '0' },
     { key: 'admin_whatsapp', value: '13105550194' },
+    { key: 'catalog_v2_seeded', value: '1' },
   ];
 
   for (const setting of defaultSettings) {

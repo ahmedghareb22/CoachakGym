@@ -38,6 +38,18 @@ export function MediaShowcase() {
         return SITE_IMAGES.dumbbell;
       case 'apparel':
         return SITE_IMAGES.apparel;
+      case 'belt':
+        return SITE_IMAGES.belt;
+      case 'shaker':
+        return SITE_IMAGES.shaker;
+      case 'bands':
+        return SITE_IMAGES.bands;
+      case 'glovesWraps':
+        return SITE_IMAGES.glovesWraps;
+      case 'mat':
+        return SITE_IMAGES.mat;
+      case 'kettlebell':
+        return SITE_IMAGES.kettlebell;
       case 'trainer':
         return SITE_IMAGES.trainer;
       default:

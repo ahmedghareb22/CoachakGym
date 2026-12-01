@@ -71,12 +71,12 @@ export function TrainersCarousel() {
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#141418]">
                 {trainer.usePortraitPhoto ? (
                   <Image
-                    src={SITE_IMAGES.trainer}
+                    src={SITE_IMAGES[trainer.photoKey ?? 'trainer']}
                     alt={pickLocalized(trainer.name, locale)}
                     fill
                     sizes="320px"
                     referrerPolicy="no-referrer"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col justify-between p-6">

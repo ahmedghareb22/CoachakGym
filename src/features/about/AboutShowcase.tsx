@@ -111,20 +111,32 @@ export function AboutShowcase() {
         {trainers.map((tr) => (
           <div
             key={tr.id}
-            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+            className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
           >
-            <p className="text-xs font-semibold text-[var(--accent-text)]">
-              {pickLocalized(tr.role, locale)}
-            </p>
-            <h3 className="mt-1 text-lg font-bold text-[var(--text-primary)]">
-              {pickLocalized(tr.name, locale)}
-            </h3>
-            <p className="mt-2 text-xs text-[var(--text-muted)]">
-              {tr.certifications.join(' · ')}
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-              {pickLocalized(tr.bio, locale)}
-            </p>
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#141418]">
+              <Image
+                src={SITE_IMAGES[tr.photoKey ?? 'trainer']}
+                alt={pickLocalized(tr.name, locale)}
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                referrerPolicy="no-referrer"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="p-6">
+              <p className="text-xs font-semibold text-[var(--accent-text)]">
+                {pickLocalized(tr.role, locale)}
+              </p>
+              <h3 className="mt-1 text-lg font-bold text-[var(--text-primary)]">
+                {pickLocalized(tr.name, locale)}
+              </h3>
+              <p className="mt-2 text-xs text-[var(--text-muted)]">
+                {tr.certifications.join(' · ')}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {pickLocalized(tr.bio, locale)}
+              </p>
+            </div>
           </div>
         ))}
       </section>

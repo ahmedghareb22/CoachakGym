@@ -75,4 +75,40 @@ export const mediaItems: MediaItem[] = [
     sourceType: 'photo',
     photoKey: 'apparel',
   },
+  {
+    id: 'med-7',
+    category: 'strength',
+    title: { en: 'Competition Cast Iron Kettlebells', ar: 'كيتل بل الحديد المصبوب الاحترافي' },
+    caption: {
+      en: 'Single-piece gravity-cast ironware balanced for high-output ballistic work.',
+      ar: 'قطع حديدية مصبوبة بتوازن دقيق لتمارين القوة الانفجارية والتأرجح.',
+    },
+    aspect: 'square',
+    sourceType: 'photo',
+    photoKey: 'kettlebell',
+  },
+  {
+    id: 'med-8',
+    category: 'architecture',
+    title: { en: '10mm Full-Grain Leather Craft', ar: 'حرفية الجلود الطبيعية ١٠ مم' },
+    caption: {
+      en: 'Powder-coated steel buckles paired with vegetable-tanned harness leather.',
+      ar: 'أحزمة رفع أثقال جلدية طبيعية مع أبازيم فولاذية مطلية حرارياً.',
+    },
+    aspect: 'landscape',
+    sourceType: 'photo',
+    photoKey: 'belt',
+  },
+  {
+    id: 'med-9',
+    category: 'recovery',
+    title: { en: 'Mobility & Flow Studio Deck', ar: 'منصة المرونة والتعافي الحركي' },
+    caption: {
+      en: 'Natural tree-rubber alignment mats and woven resistance stations.',
+      ar: 'سجادات مطاط طبيعي بدقة محاذاة ليزرية وأربطة مقاومة قماشية.',
+    },
+    aspect: 'landscape',
+    sourceType: 'photo',
+    photoKey: 'mat',
+  },
 ];
