@@ -3,13 +3,17 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { products } from '@/data/products';
 import { Button } from '@/components/ui/Button';
 import { ProductCard } from '@/features/shop/components/ProductCard';
+import type { Product } from '@/types';
 
-export function ShopTeaser() {
+interface ShopTeaserProps {
+  featuredProducts: Product[];
+}
+
+export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
   const t = useTranslations('home');
-  const featured = products.filter((p) => p.featured).slice(0, 3);
+  const featured = featuredProducts.slice(0, 3);
 
   return (
     <section

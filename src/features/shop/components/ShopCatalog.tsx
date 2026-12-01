@@ -2,13 +2,11 @@
 
 import { useMemo } from 'react';
 import { Heart, Search } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
-import { products } from '@/data/products';
+import { useTranslations } from 'next-intl';
 import { useShopStore, type SortOption } from '@/features/shop/store/shop.store';
-import { pickLocalized } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { ProductCard } from './ProductCard';
-import type { Locale, ProductCategory } from '@/types';
+import type { Product, ProductCategory } from '@/types';
 
 const CATEGORIES: Array<ProductCategory | 'all'> = [
   'all',
@@ -22,8 +20,11 @@ const CATEGORIES: Array<ProductCategory | 'all'> = [
   'accessories',
 ];
 
-export function ShopCatalog() {
-  const locale = useLocale() as Locale;
+interface ShopCatalogProps {
+  products: Product[];
+}
+
+export function ShopCatalog({ products }: ShopCatalogProps) {
   const t = useTranslations('shop');
 
   const selectedCategory = useShopStore((s) => s.selectedCategory);
@@ -56,7 +57,7 @@ export function ShopCatalog() {
       return [...list].sort((a, b) => b.price - a.price);
     }
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [selectedCategory, searchQuery, sortBy, wishlistOnly, wishlistIds]);
+  }, [products, selectedCategory, searchQuery, sortBy, wishlistOnly, wishlistIds]);
 
   return (
     <div className="space-y-8">

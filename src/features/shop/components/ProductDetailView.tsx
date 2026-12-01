@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Heart, Minus, Plus, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { products } from '@/data/products';
 import { useCartStore } from '@/features/cart/cart.store';
 import { useShopStore } from '@/features/shop/store/shop.store';
 import { formatCurrency } from '@/lib/formatters';
@@ -15,9 +14,10 @@ import { ProductCard } from './ProductCard';
 
 interface ProductDetailViewProps {
   product: Product;
+  relatedProducts: Product[];
 }
 
-export function ProductDetailView({ product }: ProductDetailViewProps) {
+export function ProductDetailView({ product, relatedProducts }: ProductDetailViewProps) {
   const locale = useLocale() as Locale;
   const t = useTranslations('shop');
   const tCommon = useTranslations('common');
@@ -32,9 +32,20 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const [quantity, setQuantity] = useState(1);
 
   const isSaved = wishlistIds.includes(product.id);
-  const related = products.filter((p) => p.id !== product.id).slice(0, 3);
-  const visualOptions = [product.visualKind, product.secondaryVisualKind];
-  const selectedColorName = pickLocalized(product.colors[selectedColorIdx].name, locale);
+  const related = relatedProducts.filter((p) => p.id !== product.id).slice(0, 3);
+  const customImages = product.images ?? [];
+  const gallerySlots =
+    customImages.length > 0
+      ? customImages.map((url) => ({ kind: product.visualKind, imageUrl: url }))
+      : [
+          { kind: product.visualKind, imageUrl: undefined },
+          { kind: product.secondaryVisualKind, imageUrl: undefined },
+        ];
+  const activeSlot = gallerySlots[activeGalleryIdx] ?? gallerySlots[0];
+  const selectedColorName = pickLocalized(
+    (product.colors[selectedColorIdx] ?? product.colors[0]).name,
+    locale
+  );
 
   const handleAdd = () => {
     addItem({
@@ -46,6 +57,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       color: selectedColorName,
       quantity,
       visualKind: product.visualKind,
+      imageUrl: customImages[0],
     });
   };
 
@@ -56,16 +68,17 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         <div className="space-y-4 lg:col-span-7">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#141418]">
             <ProductVisual
-              kind={visualOptions[activeGalleryIdx]}
+              kind={activeSlot.kind}
+              imageUrl={activeSlot.imageUrl}
               alt={pickLocalized(product.imageAlt, locale)}
               priority
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {visualOptions.map((kind, idx) => (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {gallerySlots.map((slot, idx) => (
               <button
-                key={`${kind}-${idx}`}
+                key={`${slot.kind}-${slot.imageUrl ?? idx}`}
                 type="button"
                 onClick={() => setActiveGalleryIdx(idx)}
                 className={`relative aspect-[4/3] overflow-hidden rounded-lg border transition-colors cursor-pointer ${
@@ -74,7 +87,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                     : 'border-[var(--border-hairline)] opacity-75 hover:opacity-100'
                 }`}
               >
-                <ProductVisual kind={kind} alt={pickLocalized(product.name, locale)} />
+                <ProductVisual
+                  kind={slot.kind}
+                  imageUrl={slot.imageUrl}
+                  alt={pickLocalized(product.name, locale)}
+                />
               </button>
             ))}
           </div>

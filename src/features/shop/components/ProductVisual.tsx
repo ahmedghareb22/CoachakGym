@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { SITE_IMAGES } from '@/data/assets';
 import { cn } from '@/lib/utils';
@@ -6,11 +9,35 @@ import type { ProductVisualKind } from '@/types';
 interface ProductVisualProps {
   kind: ProductVisualKind;
   alt: string;
+  imageUrl?: string;
   className?: string;
   priority?: boolean;
 }
 
-export function ProductVisual({ kind, alt, className, priority = false }: ProductVisualProps) {
+export function ProductVisual({
+  kind,
+  alt,
+  imageUrl,
+  className,
+  priority = false,
+}: ProductVisualProps) {
+  const [imgError, setImgError] = useState(false);
+
+  if (imageUrl && !imgError) {
+    return (
+      <div className={cn('relative h-full w-full overflow-hidden bg-[#131316]', className)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imageUrl}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   if (kind === 'dumbbell-photo') {
     return (
       <div className={cn('relative h-full w-full overflow-hidden bg-[#131316]', className)}>

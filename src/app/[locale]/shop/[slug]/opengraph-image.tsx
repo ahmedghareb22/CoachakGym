@@ -1,10 +1,10 @@
 import { ImageResponse } from 'next/og';
-import { products } from '@/data/products';
+import { getCachedProductBySlug } from '@/db/queries/products';
 import { siteConfig } from '@/data/site.config';
 import { pickLocalized } from '@/lib/utils';
 import type { Locale } from '@/types';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -15,7 +15,7 @@ export default async function ProductOpenGraphImage({
 }) {
   const { locale: rawLocale, slug } = await params;
   const locale: Locale = rawLocale === 'ar' ? 'ar' : 'en';
-  const product = products.find((p) => p.slug === slug);
+  const product = await getCachedProductBySlug(slug);
 
   const title = product ? pickLocalized(product.name, locale) : siteConfig.name;
   const subtitle = product ? pickLocalized(product.subtitle, locale) : siteConfig.tagline.en;

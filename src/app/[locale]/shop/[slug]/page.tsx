@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { products } from '@/data/products';
+import { getCachedProductBySlug, getCachedPublicProducts } from '@/db/queries/products';
 import { routing } from '@/i18n/routing';
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildProductJsonLd } from '@/lib/seo';
 import { pickLocalized } from '@/lib/utils';
@@ -9,9 +9,12 @@ import type { Locale } from '@/types';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ProductDetailView } from '@/features/shop/components/ProductDetailView';
 
-export function generateStaticParams() {
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const activeProducts = await getCachedPublicProducts();
   return routing.locales.flatMap((locale) =>
-    products.map((product) => ({
+    activeProducts.map((product) => ({
       locale,
       slug: product.slug,
     }))
@@ -25,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params;
   const locale: Locale = rawLocale === 'ar' ? 'ar' : 'en';
-  const product = products.find((p) => p.slug === slug);
+  const product = await getCachedProductBySlug(slug);
 
   if (!product) {
     return buildPageMetadata({
@@ -54,7 +57,11 @@ export default async function ProductDetailPage({
   const locale: Locale = rawLocale === 'ar' ? 'ar' : 'en';
   setRequestLocale(locale);
 
-  const product = products.find((p) => p.slug === slug);
+  const [product, allProducts] = await Promise.all([
+    getCachedProductBySlug(slug),
+    getCachedPublicProducts(),
+  ]);
+
   if (!product) {
     notFound();
   }
@@ -72,7 +79,7 @@ export default async function ProductDetailPage({
         ])}
       />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <ProductDetailView product={product} />
+        <ProductDetailView product={product} relatedProducts={allProducts} />
       </div>
     </>
   );

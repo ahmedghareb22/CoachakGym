@@ -1,12 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl, siteConfig } from '@/data/site.config';
-import { products } from '@/data/products';
+import { getCachedPublicProducts } from '@/db/queries/products';
 
 const STATIC_ROUTES = ['', '/about', '/shop', '/locations', '/plans', '/media', '/contact'];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const entries: MetadataRoute.Sitemap = [];
+  const activeProducts = await getCachedPublicProducts();
 
   for (const route of STATIC_ROUTES) {
     for (const locale of siteConfig.locales) {
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  for (const product of products) {
+  for (const product of activeProducts) {
     for (const locale of siteConfig.locales) {
       const path = `/shop/${product.slug}`;
       entries.push({

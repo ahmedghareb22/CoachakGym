@@ -83,6 +83,8 @@ All copy, branding, products, branches, trainers, schedules, and 3D scroll keyfr
 | **Styling & UI** | Tailwind CSS v4, CSS Design Tokens, `lucide-react`, `clsx`, `tailwind-merge` |
 | **3D & Animation** | Three.js, `@react-three/fiber`, `@react-three/drei`, GSAP + ScrollTrigger, Lenis, Motion (`motion/react`) |
 | **i18n & Theming** | `next-intl` (`/en` & `/ar` RTL), `next-themes` |
+| **Backend & Database** | Turso (`@libsql/client`), Drizzle ORM (`drizzle-kit`), Next.js Server Actions |
+| **Admin Auth & Exports** | `jose` (HS256 HttpOnly cookie), `exceljs` (`.xlsx` workbooks), Vercel Blob (`@vercel/blob`), Telegram Bot API |
 | **State & Forms** | Zustand (persisted), React Hook Form, Zod |
 | **Maps** | Leaflet + OpenStreetMap |
 
@@ -100,6 +102,10 @@ All copy, branding, products, branches, trainers, schedules, and 3D scroll keyfr
 | `/[locale]/locations` | Branch cards, live capacity indicators, and interactive Leaflet map |
 | `/[locale]/media` | Masonry photo gallery, lightbox, video player, and before/after slider |
 | `/[locale]/contact` | Contact details and validated inquiry form |
+| `/[locale]/admin` | Protected Bilingual Admin Dashboard (Overview, Orders, Order Detail, Products CRUD, Settings) |
+| `/[locale]/admin/login` | Admin sign-in (and first-run password claim if `ADMIN_PASSWORD` is unset) |
+| `/api/admin/export/*` | Authenticated `.xlsx` Excel export routes for filtered orders & products |
+| `/api/admin/upload` | Authenticated product image upload endpoint backed by Vercel Blob |
 | `/api/contact` • `/api/join` • `/api/newsletter` | Next.js route handlers for form submissions |
 
 ---
@@ -148,24 +154,54 @@ src/
 npm install
 ```
 
-#### 2. Environment Variables
-Create a `.env.local` file based on `.env.example` and configure your public site URL (used for canonical links, `sitemap.xml`, and Open Graph metadata):
+#### 2. Free Turso Database Setup
+1. Install the Turso CLI and sign in (`turso auth signup` or `turso auth login`).
+2. Create a database: `turso db create coachak-store`
+3. Copy your database URL: `turso db show coachak-store --url` (`libsql://...`)
+4. Create an auth token: `turso db tokens create coachak-store`
+
+#### 3. Telegram Bot Alerts Setup (Optional, Free)
+1. Open **@BotFather** on Telegram, send `/newbot`, and follow the prompts to copy your `TELEGRAM_BOT_TOKEN`.
+2. Send any message to your new bot, then open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in your browser and copy `message.chat.id` as `TELEGRAM_CHAT_ID`.
+
+#### 4. Environment Variables (`.env.local` & Vercel)
+Create `.env.local` from `.env.example`:
 ```env
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+TURSO_DATABASE_URL="libsql://your-db.turso.io"
+TURSO_AUTH_TOKEN="your-turso-token"
+ADMIN_PASSWORD="choose-a-strong-password"
+AUTH_SECRET="32-plus-char-random-hex-secret"
+TELEGRAM_BOT_TOKEN="optional-bot-token"
+TELEGRAM_CHAT_ID="optional-chat-id"
+BLOB_READ_WRITE_TOKEN="optional-vercel-blob-token"
 ```
 
-#### 3. Run Development Server
+#### 5. Push Schema & Seed Initial Products
+```bash
+npm run db:push
+npm run db:seed
+```
+
+#### 6. Run Development Server & Production Build
 ```bash
 npm run dev
-```
-Open `http://localhost:3000/en` or `http://localhost:3000/ar` in your browser.
+# Open http://localhost:3000/en (Storefront) or http://localhost:3000/en/admin (Dashboard)
 
-#### 4. Production Build & Lint
-```bash
 npm run lint
 npm run build
 npm start
 ```
+
+#### 7. Deploy to Vercel
+1. Push your repository to GitHub and import it in **Vercel**.
+2. Add the environment variables above under **Project Settings → Environment Variables**.
+3. Optionally enable **Vercel Blob** storage so `BLOB_READ_WRITE_TOKEN` is injected for direct product image uploads (external HTTPS image URLs also work without Blob).
+4. Deploy — Vercel builds with `npm run build` automatically.
+
+#### Known Limitations
+- **Single Shared Admin Password**: Authentication uses a single `ADMIN_PASSWORD` secret rather than multi-user roles/accounts.
+- **In-Memory Rate Limiting**: Checkout and admin login rate limits run in memory per serverless instance; for strict multi-region throttling at scale, pair with Upstash Redis or Vercel WAF.
 
 ---
 
@@ -253,35 +289,60 @@ npm start
 | `/[locale]/locations` | قائمة الفروع، مؤشر السعة الحية، والخريطة التفاعلية |
 | `/[locale]/media` | معرض الصور والفيديو ومنزلق التحولات قبل/بعد |
 | `/[locale]/contact` | معلومات الاتصال ونموذج المراسلة |
+| `/[locale]/admin` | لوحة تحكم الإدارة المحمية (الملخص، الطلبات، تفاصيل الطلب، إدارة المنتجات، الإعدادات) |
+| `/api/admin/export/*` | تصدير ملفات إكسيل `.xlsx` للطلبات والمنتجات (يتطلب تسجيل دخول الإدارة) |
+| `/api/admin/upload` | رفع صور المنتجات عبر Vercel Blob |
 | `/api/contact` • `/api/join` • `/api/newsletter` | نقاط نهاية API لاستقبال طلبات التواصل والانضمام والنشرة البريدية |
 
 ---
 
-### طريقة التشغيل والتثبيت
+### طريقة التشغيل وإعداد الخلفية (Turso + Telegram + Vercel)
 
 #### 1. تثبيت الحزم البرمجية
 ```bash
 npm install
 ```
 
-#### 2. إعداد متغيرات البيئة
-أنشئ ملف `.env.local` اعتمادًا على `.env.example` وحدد رابط الموقع:
+#### 2. إنشاء قاعدة بيانات Turso المجانية
+1. ثبّت أداة Turso CLI وسجّل الدخول (`turso auth login`).
+2. أنشئ قاعدة البيانات: `turso db create coachak-store`
+3. احصل على الرابط: `turso db show coachak-store --url`
+4. أنشئ مفتاح الوصول: `turso db tokens create coachak-store`
+
+#### 3. إعداد تنبيهات بوت تيليجرام (اختياري ومجاني)
+1. افتح **@BotFather** في تيليجرام وأرسل `/newbot` للحصول على `TELEGRAM_BOT_TOKEN`.
+2. أرسل أي رسالة لبوتك الجديد، ثم افتح الرابط `https://api.telegram.org/bot<TOKEN>/getUpdates` للحصول على `TELEGRAM_CHAT_ID`.
+
+#### 4. إعداد متغيرات البيئة (`.env.local` و Vercel)
+أنشئ ملف `.env.local` اعتمادًا على `.env.example`:
 ```env
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+TURSO_DATABASE_URL="libsql://your-db.turso.io"
+TURSO_AUTH_TOKEN="your-turso-token"
+ADMIN_PASSWORD="strong-admin-password"
+AUTH_SECRET="random-32-char-secret"
+TELEGRAM_BOT_TOKEN="optional-telegram-token"
+TELEGRAM_CHAT_ID="optional-chat-id"
+BLOB_READ_WRITE_TOKEN="optional-vercel-blob-token"
 ```
 
-#### 3. تشغيل بيئة التطوير
+#### 5. رفع الجداول وإضافة المنتجات الأولية
+```bash
+npm run db:push
+npm run db:seed
+```
+
+#### 6. التشغيل والبناء والنشر على Vercel
 ```bash
 npm run dev
-```
-ثم افتح المتصفح على `http://localhost:3000/ar` للنسخة العربية أو `http://localhost:3000/en` للنسخة الإنجليزية.
-
-#### 4. فحص الكود والبناء للإنتاج
-```bash
 npm run lint
 npm run build
-npm start
 ```
+ارفع المشروع على **Vercel** وأضف نفس متغيرات البيئة في إعدادات المشروع (مع تفعيل **Vercel Blob** إذا أردت رفع الصور مباشرة من الجهاز، أو استخدم روابط HTTPS مباشرة).
+
+#### قيود معروفة
+- **كلمة مرور موحدة للإدارة**: النظام يعتمد على كلمة مرور إدارية واحدة (`ADMIN_PASSWORD`) بدون تعدد حسابات أو صلاحيات مختلفة.
+- **معدل الطلبات في الذاكرة**: حماية Rate Limiting تعمل في ذاكرة الخادم المؤقتة لكل مثيل Serverless.
 
 ---
 

@@ -16,13 +16,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com',
+        hostname: '**.public.blob.vercel-storage.com',
         port: '',
         pathname: '/**',
       },
     ],
   },
   output: 'standalone',
+  serverExternalPackages: ['exceljs', '@libsql/client'],
   transpilePackages: ['motion'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'motion', 'gsap'],

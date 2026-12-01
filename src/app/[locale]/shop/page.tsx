@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { products } from '@/data/products';
+import { getCachedPublicProducts } from '@/db/queries/products';
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, buildPageMetadata } from '@/lib/seo';
 import type { Locale } from '@/types';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShopCatalog } from '@/features/shop/components/ShopCatalog';
+
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -34,10 +36,11 @@ export default async function ShopPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'shop' });
   const tNav = await getTranslations({ locale, namespace: 'nav' });
+  const activeProducts = await getCachedPublicProducts();
 
   return (
     <>
-      <JsonLd data={buildItemListJsonLd(locale, products)} />
+      <JsonLd data={buildItemListJsonLd(locale, activeProducts)} />
       <JsonLd
         data={buildBreadcrumbJsonLd(locale, [
           { name: 'Home', path: '/' },
@@ -51,7 +54,7 @@ export default async function ShopPage({
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[var(--text-secondary)]">{t('subtitle')}</p>
         </header>
-        <ShopCatalog />
+        <ShopCatalog products={activeProducts} />
       </div>
     </>
   );

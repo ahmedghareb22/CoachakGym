@@ -14,6 +14,7 @@ interface AddToCartPayload {
   color: string;
   quantity?: number;
   visualKind: ProductVisualKind;
+  imageUrl?: string;
 }
 
 interface CartState {
@@ -63,6 +64,7 @@ export const useCartStore = create<CartState>()(
                 color: payload.color,
                 quantity: qtyToAdd,
                 visualKind: payload.visualKind,
+                imageUrl: payload.imageUrl,
               },
             ],
             isOpen: true,

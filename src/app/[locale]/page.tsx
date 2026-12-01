@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { branches } from '@/data/branches';
 import { siteConfig } from '@/data/site.config';
+import { getCachedPublicProducts } from '@/db/queries/products';
 import { buildHealthClubJsonLd, buildPageMetadata } from '@/lib/seo';
 import { pickLocalized } from '@/lib/utils';
 import type { Locale } from '@/types';
@@ -47,6 +48,10 @@ export default async function HomePage({
   const locale: Locale = rawLocale === 'ar' ? 'ar' : 'en';
   setRequestLocale(locale);
 
+  const allProducts = await getCachedPublicProducts();
+  const featuredProducts = allProducts.filter((p) => p.featured).slice(0, 3);
+  const teaserProducts = featuredProducts.length > 0 ? featuredProducts : allProducts.slice(0, 3);
+
   return (
     <>
       <JsonLd data={buildHealthClubJsonLd(locale, branches)} />
@@ -62,7 +67,7 @@ export default async function HomePage({
         <TrainersCarousel />
         <Testimonials />
         <MediaTeaser />
-        <ShopTeaser />
+        <ShopTeaser featuredProducts={teaserProducts} />
         <FinalCta />
       </div>
     </>

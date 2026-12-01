@@ -27,6 +27,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const productName = pickLocalized(product.name, locale);
   const defaultColor = pickLocalized(product.colors[0].name, locale);
 
+  const primaryImage = product.images?.[0];
+  const secondaryImage = product.images?.[1] ?? primaryImage;
+
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -38,6 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
       size: product.sizes[0] ?? 'Standard',
       color: defaultColor,
       visualKind: product.visualKind,
+      imageUrl: primaryImage,
     });
   };
 
@@ -57,6 +61,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#141418]">
           <ProductVisual
             kind={hovered ? product.secondaryVisualKind : product.visualKind}
+            imageUrl={hovered ? secondaryImage : primaryImage}
             alt={pickLocalized(product.imageAlt, locale)}
             className="transition-transform duration-300 group-hover:scale-[1.03]"
           />

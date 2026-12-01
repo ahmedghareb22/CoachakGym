@@ -12,12 +12,7 @@ import type { Locale } from '@/types';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { CustomCursor } from '@/components/motion/CustomCursor';
-import { PageTransition } from '@/components/motion/PageTransition';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { StickyShopPill } from '@/components/layout/StickyShopPill';
-import { CartDrawer } from '@/features/cart/CartDrawer';
-import { IntervalTimer } from '@/features/tools/IntervalTimer';
+import { StorefrontChrome } from '@/components/layout/StorefrontChrome';
 import '@/styles/globals.css';
 
 const displayFont = Barlow_Condensed({
@@ -101,16 +96,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider locale={typedLocale} messages={messages}>
             <SmoothScroll />
             <CustomCursor />
-            <div className="relative flex min-h-screen flex-col">
-              <Navbar />
-              <main className="flex-1">
-                <PageTransition>{children}</PageTransition>
-              </main>
-              <Footer />
-            </div>
-            <CartDrawer />
-            <StickyShopPill />
-            <IntervalTimer />
+            <StorefrontChrome>{children}</StorefrontChrome>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -62,8 +62,11 @@ export interface Product {
   compareAtPrice?: number;
   currency: string;
   inStock: boolean;
+  stock?: number;
+  isActive?: boolean;
   featured: boolean;
   badge?: LocalizedString;
+  images?: string[];
   visualKind: ProductVisualKind;
   secondaryVisualKind: ProductVisualKind;
   imageAlt: LocalizedString;
@@ -83,6 +86,44 @@ export interface CartItem {
   color: string;
   quantity: number;
   visualKind: ProductVisualKind;
+  imageUrl?: string;
+}
+
+export type OrderStatus = 'new' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+
+export interface OrderItemRecord {
+  id: string;
+  orderId: string;
+  productId: string;
+  productName: string;
+  unitPrice: number;
+  quantity: number;
+  size: string;
+  color: string;
+}
+
+export interface OrderRecord {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  phone: string;
+  email: string | null;
+  address: string;
+  city: string;
+  notes: string;
+  internalNotes: string;
+  subtotal: number;
+  shippingFee: number;
+  total: number;
+  status: OrderStatus;
+  createdAt: string;
+  items?: OrderItemRecord[];
+}
+
+export interface AdminSettings {
+  telegramEnabled: boolean;
+  shippingFee: number;
+  adminWhatsapp: string;
 }
 
 export interface PlanTier {
