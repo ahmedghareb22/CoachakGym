@@ -1,0 +1,6 @@
+{
+  "name": "Coachak Athletic Club",
+  "description": "Luxury athletic training club, performance equipment store, and bilingual coaching platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

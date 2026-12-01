@@ -1,0 +1,38 @@
+:root {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eceae4;
+  --text-primary: #111114;
+  --text-secondary: #4a4a52;
+  --text-muted: #6e6e78;
+  --border-hairline: rgba(17, 17, 20, 0.1);
+  --border-strong: rgba(17, 17, 20, 0.22);
+  --accent-primary: #c6ff3d;
+  --accent-ink: #0a0a0b;
+  --accent-text: #3f6212;
+  --accent-glow: rgba(198, 255, 61, 0.25);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --bg-canvas: #0a0a0b;
+  --bg-surface: #121215;
+  --bg-surface-elevated: #1b1b20;
+  --text-primary: #f5f5f4;
+  --text-secondary: #c4c4cc;
+  --text-muted: #8a8a94;
+  --border-hairline: rgba(245, 245, 244, 0.1);
+  --border-strong: rgba(245, 245, 244, 0.22);
+  --accent-primary: #c6ff3d;
+  --accent-ink: #0a0a0b;
+  --accent-text: #c6ff3d;
+  --accent-glow: rgba(198, 255, 61, 0.2);
+}
