@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useUiStore } from '@/lib/ui.store';
-import { detectSoftwareWebGL, isWebGLAvailable } from './env';
+import { getWebGLCapabilities } from './env';
 import { StudioLights } from './lights';
 import { Dumbbell } from './Dumbbell';
 import { useDumbbellTimeline } from './useDumbbellTimeline';
@@ -38,9 +38,16 @@ export function DumbbellScene() {
   const isDark = resolvedTheme !== 'light';
   const isRtl = locale === 'ar';
 
-  const webGLReady = useMemo(() => (mounted ? isWebGLAvailable() : false), [mounted]);
-  const isSoftwareGl = useMemo(() => (mounted ? detectSoftwareWebGL() : false), [mounted]);
-  const enabled = mounted && webGLReady && !contextLost && !prefersReducedMotion;
+  const capabilities = useMemo(
+    () => (mounted ? getWebGLCapabilities() : { available: false, software: false }),
+    [mounted]
+  );
+  const enabled =
+    mounted &&
+    capabilities.available &&
+    !capabilities.software &&
+    !contextLost &&
+    !prefersReducedMotion;
   const targetRef = useDumbbellTimeline(isMobile, isRtl, enabled);
 
   useEffect(() => {
@@ -74,16 +81,21 @@ export function DumbbellScene() {
     <>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
         <Canvas
-          dpr={isSoftwareGl ? 1 : isMobile ? [1, 1.35] : [1, 1.75]}
+          dpr={isMobile ? [1, 1.35] : [1, 1.75]}
           camera={{ position: [0, 0, 4.6], fov: 36 }}
           gl={{
-            antialias: !isSoftwareGl,
+            antialias: true,
             alpha: true,
-            powerPreference: 'high-performance',
+            failIfMajorPerformanceCaveat: true,
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.08,
           }}
           onCreated={({ gl }) => {
+            gl.debug.checkShaderErrors = false;
+            if (gl.getContext().isContextLost()) {
+              setContextLost(true);
+              return;
+            }
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();
               setContextLost(true);

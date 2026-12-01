@@ -84,10 +84,21 @@ export function Dumbbell({
     return { bar, grip, collar, accentRing, innerPlate, outerPlate, rimBand, endBolt };
   }, [segments]);
 
+  const disposeTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
+    if (disposeTimerRef.current !== null) {
+      window.clearTimeout(disposeTimerRef.current);
+      disposeTimerRef.current = null;
+    }
+
     return () => {
-      materials.dispose();
-      Object.values(geometries).forEach((g) => g.dispose());
+      const mats = materials;
+      const geos = geometries;
+      disposeTimerRef.current = window.setTimeout(() => {
+        mats.dispose();
+        Object.values(geos).forEach((g) => g.dispose());
+      }, 60);
     };
   }, [materials, geometries]);
 

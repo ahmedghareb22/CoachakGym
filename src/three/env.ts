@@ -1,50 +1,46 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-export function detectSoftwareWebGL(): boolean {
-  if (typeof document === 'undefined') return false;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return true;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-  } catch {
-    return true;
-  }
+export interface WebGLCapabilities {
+  available: boolean;
+  software: boolean;
 }
 
-export function isWebGLAvailable(): boolean {
-  if (typeof document === 'undefined') return false;
+let cachedCapabilities: WebGLCapabilities | null = null;
+
+export function getWebGLCapabilities(): WebGLCapabilities {
+  if (cachedCapabilities) {
+    return cachedCapabilities;
+  }
+  if (typeof document === 'undefined') {
+    return { available: false, software: false };
+  }
+
   try {
     const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
+    canvas.width = 1;
+    canvas.height = 1;
+
+    // Probe strict hardware-accelerated context first; returns null on software/virtual GPUs
+    const hwGl =
+      canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) ||
+      canvas.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+
+    if (!hwGl) {
+      cachedCapabilities = { available: false, software: true };
+      return cachedCapabilities;
+    }
+
+    const ext = hwGl.getExtension('WEBGL_debug_renderer_info');
+    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : hwGl.RENDERER;
+    const gpu = String(hwGl.getParameter(param) ?? '');
+    const software = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+
+    cachedCapabilities = { available: true, software };
+    return cachedCapabilities;
   } catch {
-    return false;
+    cachedCapabilities = { available: false, software: true };
+    return cachedCapabilities;
   }
-}
-
-export function attachStudioEnvironment(
-  renderer: THREE.WebGLRenderer,
-  scene: THREE.Scene,
-  isDark: boolean
-): () => void {
-  const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = isDark ? 0.95 : 1.1;
-
-  return () => {
-    scene.environment = null;
-    envTarget.dispose();
-    pmremGenerator.dispose();
-  };
 }
 
 export function createKnurlTexture(): THREE.CanvasTexture {

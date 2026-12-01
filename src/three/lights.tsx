@@ -1,38 +1,34 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useThree } from '@react-three/fiber';
-import { attachStudioEnvironment } from './env';
-
 interface StudioLightsProps {
   isDark: boolean;
 }
 
 export function StudioLights({ isDark }: StudioLightsProps) {
-  const { gl, scene } = useThree();
-
-  useEffect(() => {
-    return attachStudioEnvironment(gl, scene, isDark);
-  }, [gl, scene, isDark]);
-
   return (
     <>
+      <ambientLight intensity={isDark ? 0.55 : 0.75} />
       <hemisphereLight
-        args={[isDark ? '#dbeafe' : '#ffffff', isDark ? '#18181b' : '#d6d3cd', isDark ? 0.55 : 0.8]}
+        args={[isDark ? '#e4e4e7' : '#ffffff', isDark ? '#18181b' : '#d6d3cd', isDark ? 0.85 : 1.05]}
       />
       <directionalLight
         position={[5, 6, 5]}
-        intensity={isDark ? 1.8 : 2.1}
+        intensity={isDark ? 2.4 : 2.6}
         color="#fff7ed"
       />
       <directionalLight
+        position={[-4, 3, 4]}
+        intensity={isDark ? 1.1 : 1.2}
+        color="#e4e4e7"
+      />
+      <directionalLight
         position={[-5, -2, -4]}
-        intensity={isDark ? 1.15 : 0.75}
+        intensity={isDark ? 1.35 : 0.85}
         color={isDark ? '#c6ff3d' : '#a3e635'}
       />
       <pointLight
         position={[0, 3, -3]}
-        intensity={isDark ? 1.2 : 0.6}
+        intensity={isDark ? 1.5 : 0.85}
         distance={14}
         color="#e4e4e7"
       />

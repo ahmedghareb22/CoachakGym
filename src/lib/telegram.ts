@@ -12,10 +12,16 @@ export interface TelegramSendResult {
 async function postTelegramMessage(text: string): Promise<TelegramSendResult> {
   const creds = getTelegramCredentials();
   if (!creds) {
-    console.warn(
-      '[telegram] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured. Skipping notification.'
-    );
     return { sent: false, skipped: true };
+  }
+
+  const botIdFromToken = creds.botToken.split(':')[0]?.trim();
+  if (botIdFromToken && creds.chatId === botIdFromToken) {
+    return {
+      sent: false,
+      error:
+        'TELEGRAM_CHAT_ID is set to the bot ID itself. Replace it with your personal Telegram chat ID (send /start to your bot, then read message.chat.id from getUpdates).',
+    };
   }
 
   try {
@@ -31,15 +37,27 @@ async function postTelegramMessage(text: string): Promise<TelegramSendResult> {
     });
 
     if (!res.ok) {
-      const errText = await res.text().catch(() => res.statusText);
-      console.warn('[telegram] Bot API returned non-OK:', res.status, errText);
-      return { sent: false, error: `Telegram API error (${res.status})` };
+      const payload = (await res.json().catch(() => null)) as { description?: string } | null;
+      const desc = payload?.description ?? res.statusText;
+      if (desc.includes("can't send messages to the bot")) {
+        return {
+          sent: false,
+          error:
+            'TELEGRAM_CHAT_ID is pointing to a bot instead of a user/group chat. Set TELEGRAM_CHAT_ID to your personal Telegram user ID and send /start to the bot first.',
+        };
+      }
+      if (res.status === 400 || res.status === 403) {
+        return {
+          sent: false,
+          error: `Telegram rejected the message (${desc}). Make sure you opened your bot and pressed /start first.`,
+        };
+      }
+      return { sent: false, error: `Telegram API error (${res.status}): ${desc}` };
     }
 
     return { sent: true };
-  } catch (err) {
-    console.warn('[telegram] Network failure while sending message:', err);
-    return { sent: false, error: 'Network error contacting Telegram Bot API' };
+  } catch {
+    return { sent: false, error: 'Network error contacting Telegram Bot API.' };
   }
 }
 
