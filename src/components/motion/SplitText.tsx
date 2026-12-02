@@ -25,9 +25,12 @@ export function SplitText({ text, className, as = 'h1', delay = 0 }: SplitTextPr
   }
 
   return (
-    <Tag className={cn('overflow-hidden', className)}>
+    <Tag className={cn('-mb-[0.16em] overflow-hidden pb-[0.16em]', className)}>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom">
+        <span
+          key={`${word}-${idx}`}
+          className="-mb-[0.16em] -mt-[0.08em] inline-block overflow-hidden pb-[0.16em] pt-[0.08em] align-bottom"
+        >
           <motion.span
             initial={{ y: '100%', opacity: 0 }}
             animate={{ y: '0%', opacity: 1 }}

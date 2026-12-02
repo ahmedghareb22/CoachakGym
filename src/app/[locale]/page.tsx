@@ -1,3 +1,4 @@
+import { ScrollEffects } from '@/components/motion/ScrollEffects';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { branches } from '@/data/branches';
@@ -39,11 +40,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale: Locale = rawLocale === 'ar' ? 'ar' : 'en';
   setRequestLocale(locale);
@@ -58,6 +55,7 @@ export default async function HomePage({
       <Preloader />
       <DumbbellCanvasLoader />
       <div className="relative z-20">
+        <ScrollEffects />
         <Hero />
         <MarqueeSection />
         <AboutPreview />

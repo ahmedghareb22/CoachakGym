@@ -77,3 +77,14 @@ html[dir="rtl"] .font-display-heading {
     scroll-behavior: auto !important;
   }
 }
+
+/* --- scroll / dock helpers --- */
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.dock-img{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+body[data-dumbbell-active='true'] .dock-img{opacity:0;transform:scale(.92)}
+body[data-dumbbell-active='true'][data-dumbbell-landed='true'] .dock-img{opacity:1;transform:none}
+.glow-card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--accent-glow),transparent 60%)}
+.glow-card:hover::before{opacity:.55}
+.outline-num{-webkit-text-stroke:1.5px var(--border-strong);color:transparent}

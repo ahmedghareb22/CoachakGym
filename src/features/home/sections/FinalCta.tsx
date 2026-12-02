@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/Button';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { DockedDumbbell } from './DockedDumbbell';
 
 export function FinalCta() {
   const t = useTranslations('home');
@@ -12,7 +13,7 @@ export function FinalCta() {
   return (
     <section
       id="final-cta"
-      className="relative overflow-hidden border-t border-[var(--border-hairline)] py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-[var(--border-hairline)] py-20 sm:py-32 lg:py-44"
     >
       <div
         aria-hidden="true"
@@ -28,7 +29,7 @@ export function FinalCta() {
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('finalEyebrow')}
             </p>
-            <h2 className="font-display-heading mt-3 text-4xl leading-[0.95] font-extrabold uppercase tracking-tight text-[var(--text-primary)] sm:text-6xl">
+            <h2 className="font-display-heading mt-3 text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold uppercase tracking-tight text-balance text-[var(--text-primary)]">
               {t('finalTitle')}
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
@@ -45,7 +46,19 @@ export function FinalCta() {
               </MagneticButton>
             </div>
           </div>
-          <div className="hidden lg:col-span-5 lg:block" />
+          <div
+            data-dumbbell-anchor
+            data-dumbbell-land
+            className="flex min-h-[18rem] items-center justify-center lg:col-span-5 lg:min-h-[60vh]"
+          >
+            <div className="dock-img relative w-full max-w-[34rem]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-6 -bottom-6 h-10 rounded-[50%] bg-[var(--accent-glow)] opacity-60 blur-2xl"
+              />
+              <DockedDumbbell />
+            </div>
+          </div>
         </div>
       </div>
     </section>

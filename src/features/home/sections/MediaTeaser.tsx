@@ -13,14 +13,17 @@ export function MediaTeaser() {
   const t = useTranslations('home');
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-20 sm:py-28 lg:py-40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+          <div className="min-w-0 flex-1 basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('mediaEyebrow')}
             </p>
-            <h2 className="font-display-heading mt-3 text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            <h2
+              data-heading
+              className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
+            >
               {t('mediaTitle')}
             </h2>
           </div>
@@ -33,10 +36,11 @@ export function MediaTeaser() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-12">
+        <div className="mt-14 grid gap-8 md:grid-cols-12">
           <Link
             href="/media"
-            className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border-hairline)] md:col-span-7"
+            data-reveal-card
+            className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-[var(--border-hairline)] md:col-span-7"
           >
             <Image
               src={SITE_IMAGES.strength}
@@ -51,17 +55,20 @@ export function MediaTeaser() {
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-            <div className="absolute inset-x-6 bottom-5 text-white">
+            <div className="absolute inset-x-8 bottom-8 text-white">
               <p className="text-xs font-medium text-[#C6FF3D]">01 · STRENGTH FLOOR</p>
-              <p className="mt-1 text-lg font-bold">
-                {locale === 'ar' ? 'منصات الرفع ومضمار السرعة' : '40m Sprint Lane & Calibrated Bays'}
+              <p className="mt-1 font-display-heading text-2xl font-bold">
+                {locale === 'ar'
+                  ? 'منصات الرفع ومضمار السرعة'
+                  : '40m Sprint Lane & Calibrated Bays'}
               </p>
             </div>
           </Link>
 
           <Link
             href="/media"
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--border-hairline)] md:aspect-auto md:col-span-5"
+            data-reveal-card
+            className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-[var(--border-hairline)] md:aspect-auto md:col-span-5"
           >
             <Image
               src={SITE_IMAGES.recovery}
@@ -76,9 +83,9 @@ export function MediaTeaser() {
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-            <div className="absolute inset-x-6 bottom-5 text-white">
+            <div className="absolute inset-x-8 bottom-8 text-white">
               <p className="text-xs font-medium text-[#C6FF3D]">02 · RECOVERY SUITE</p>
-              <p className="mt-1 text-lg font-bold">
+              <p className="mt-1 font-display-heading text-2xl font-bold">
                 {locale === 'ar' ? 'حمامات البازلت الباردة والساونا' : '4°C Plunge & Cedar Sauna'}
               </p>
             </div>

@@ -167,3 +167,86 @@ export function useDumbbellTimeline(isMobile: boolean, isRtl: boolean, enabled: 
 
   return targetRef;
 }
+
+export interface DumbbellDock {
+  x: number;
+  y: number;
+  /** Absolute world scale (dumbbell is 1.92 units long at scale 1). */
+  scale: number;
+  landed: boolean;
+  /** True once the user has scrolled past the landing image: the dumbbell stays gone. */
+  hidden: boolean;
+}
+
+const BAR_UNITS = 1.92;
+/** Share of the docked SVG's width that the bar occupies (538 of 600 viewBox units). */
+const DOCK_BAR_RATIO = 538 / 600;
+
+/**
+ * Finds the [data-dumbbell-anchor] gutter nearest the viewport centre and converts it to world
+ * coordinates, sizing the dumbbell to fit the gutter so it is never cropped. With no visible
+ * anchor it shrinks into a corner. Past the landing image it stays hidden.
+ */
+export function resolveDumbbellDock(
+  halfW: number,
+  halfH: number,
+  isRtl: boolean,
+  compact = false
+): DumbbellDock {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pxPerUnit = vw / (2 * halfW);
+  const toWorld = (cx: number, cy: number) => ({
+    x: (cx / vw - 0.5) * 2 * halfW,
+    y: -(cy / vh - 0.5) * 2 * halfH,
+  });
+
+  const mini: DumbbellDock = {
+    x: (isRtl ? -1 : 1) * halfW * (compact ? 0.8 : 0.86),
+    y: -halfH * (compact ? 0.78 : 0.72),
+    scale: compact ? 0.3 : 0.36,
+    landed: false,
+    hidden: false,
+  };
+
+  const landEl = document.querySelector<HTMLElement>('[data-dumbbell-land]');
+  if (compact) {
+    // Phones and tablets: a hero companion above the headline that bows out as soon as you scroll.
+    if (window.scrollY > vh * 0.45) return { ...mini, scale: 0.001, landed: true, hidden: true };
+    const scale = Math.min(0.75, Math.max(0.35, (halfW * 2 * 0.6) / BAR_UNITS));
+    return { x: 0, y: halfH * 0.5, scale, landed: false, hidden: false };
+  }
+  if (landEl) {
+    const r = landEl.getBoundingClientRect();
+    if (r.width > 0 && r.top + r.height / 2 < vh * 0.2) {
+      return {
+        ...toWorld(r.left + r.width / 2, r.top + r.height / 2),
+        scale: 0.001,
+        landed: true,
+        hidden: true,
+      };
+    }
+  }
+
+  let best: { el: HTMLElement; rect: DOMRect; d: number } | null = null;
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-dumbbell-anchor]'))) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.bottom < 0 || rect.top > vh) continue;
+    const d = Math.abs(rect.top + rect.height / 2 - vh / 2);
+    if (!best || d < best.d) best = { el, rect, d };
+  }
+
+  if (best) {
+    const { el, rect } = best;
+    const isLand = el.hasAttribute('data-dumbbell-land');
+    const cy0 = rect.top + rect.height / 2;
+    const cy = isLand ? cy0 : Math.min(Math.max(cy0, vh * 0.34), vh * 0.66);
+    const img = isLand ? el.querySelector<HTMLElement>('.dock-img') : null;
+    const fitWidth =
+      isLand && img ? img.getBoundingClientRect().width * DOCK_BAR_RATIO : rect.width * 0.86;
+    const scale = Math.min(1.1, Math.max(0.4, fitWidth / pxPerUnit / BAR_UNITS));
+    const landed = isLand && cy0 < vh * 0.74 && cy0 > vh * 0.2;
+    return { ...toWorld(rect.left + rect.width / 2, cy), scale, landed, hidden: false };
+  }
+  return mini;
+}
