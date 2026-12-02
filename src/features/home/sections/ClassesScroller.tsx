@@ -11,6 +11,7 @@ import { gymClasses } from '@/data/classes';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { pickLocalized } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { GlowCard } from '@/components/ui/GlowCard';
 import type { Locale } from '@/types';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -39,7 +40,7 @@ export function ClassesScroller() {
           ease: 'none',
           scrollTrigger: {
             trigger: section,
-            start: 'top 15%',
+            start: 'top top',
             end: () => `+=${Math.min(scrollDistance + 220, 1200)}`,
             pin: true,
             scrub: 0.7,
@@ -54,14 +55,21 @@ export function ClassesScroller() {
   );
 
   return (
-    <section id="classes-scroller" ref={sectionRef} className="overflow-hidden py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+    <section
+      id="classes-scroller"
+      ref={sectionRef}
+      className="overflow-hidden py-24 lg:flex lg:h-screen lg:items-center lg:py-0"
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+          <div className="min-w-0 flex-1 basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('classesEyebrow')}
             </p>
-            <h2 className="font-display-heading mt-3 text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            <h2
+              className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
+              data-heading
+            >
               {t('classesTitle')}
             </h2>
           </div>
@@ -76,36 +84,35 @@ export function ClassesScroller() {
 
         <div
           ref={trackRef}
-          className="mt-10 flex gap-6 overflow-x-auto pb-4 lg:overflow-visible"
+          className="no-scrollbar mt-10 flex gap-8 overflow-x-auto pb-6 lg:overflow-visible"
         >
           {gymClasses.map((cls, idx) => (
-            <article
+            <GlowCard
               key={cls.id}
-              className="flex w-80 shrink-0 flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:w-96"
+              className="flex min-h-[24rem] w-[19rem] shrink-0 flex-col justify-between p-8 sm:w-[26rem] sm:p-10"
             >
-              <div>
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
-                  <span className="uppercase">{cls.discipline}</span>
-                  <span className="font-mono tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-xl font-bold text-[var(--text-primary)]">
+              <span className="outline-num font-display-heading pointer-events-none absolute -end-2 -top-6 text-[11rem] leading-none font-extrabold select-none">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div className="relative">
+                <span className="inline-block rounded-full border border-[var(--accent-primary)] px-3 py-1 text-xs font-semibold uppercase text-[var(--accent-text)]">
+                  {cls.discipline}
+                </span>
+                <h3 className="font-display-heading mt-16 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
                   {pickLocalized(cls.title, locale)}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
                   {pickLocalized(cls.description, locale)}
                 </p>
               </div>
-
-              <div className="mt-6 flex items-center gap-3 border-t border-[var(--border-hairline)] pt-4 text-xs font-medium text-[var(--text-muted)] tabular-nums">
+              <div className="relative mt-8 flex items-center gap-3 border-t border-[var(--border-hairline)] pt-5 text-sm font-medium text-[var(--text-muted)] tabular-nums">
                 <span>{cls.durationMinutes} min</span>
                 <span aria-hidden="true">·</span>
                 <span>{cls.caloriesEstimate} kcal</span>
                 <span aria-hidden="true">·</span>
                 <span className="uppercase text-[var(--accent-text)]">{cls.intensity}</span>
               </div>
-            </article>
+            </GlowCard>
           ))}
         </div>
       </div>

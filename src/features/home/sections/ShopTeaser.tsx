@@ -18,15 +18,18 @@ export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
   return (
     <section
       id="shop-teaser"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)]/40 py-20 sm:py-28"
+      className="border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-40"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+          <div className="min-w-0 flex-1 basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('shopEyebrow')}
             </p>
-            <h2 className="font-display-heading mt-3 text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            <h2
+              data-heading
+              className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
+            >
               {t('shopTitle')}
             </h2>
           </div>
@@ -39,9 +42,11 @@ export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid gap-8 md:grid-cols-3">
           {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <div key={product.id} data-reveal-card>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </div>

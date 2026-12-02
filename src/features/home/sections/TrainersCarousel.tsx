@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { SITE_IMAGES } from '@/data/assets';
 import { trainers } from '@/data/trainers';
+import { GlowCard } from '@/components/ui/GlowCard';
 import { pickLocalized } from '@/lib/utils';
 import type { Locale } from '@/types';
 
@@ -13,78 +14,106 @@ export function TrainersCarousel() {
   const locale = useLocale() as Locale;
   const t = useTranslations('home');
   const railRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const isRtl = locale === 'ar';
+
+  const handleScroll = () => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const max = rail.scrollWidth - rail.clientWidth;
+    setProgress(max > 0 ? Math.min(1, Math.abs(rail.scrollLeft) / max) : 0);
+  };
+
+  const animateTo = (target: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const from = rail.scrollLeft;
+    const start = performance.now();
+    const duration = 650;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      rail.scrollLeft = from + (target - from) * (1 - Math.pow(1 - t, 4));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
 
   const scrollByAmount = (direction: 'prev' | 'next') => {
     const rail = railRef.current;
     if (!rail) return;
-    const step = 360;
-    const isRtl = locale === 'ar';
-    const delta = direction === 'next' ? step : -step;
-    rail.scrollBy({
-      left: isRtl ? -delta : delta,
-      behavior: 'smooth',
-    });
+    const card = rail.firstElementChild as HTMLElement | null;
+    const step = (card?.offsetWidth ?? 416) + 32;
+    const sign = (direction === 'next' ? 1 : -1) * (isRtl ? -1 : 1);
+    animateTo(rail.scrollLeft + sign * step);
   };
 
-  return (
-    <section id="trainers-carousel" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
-              {t('trainersEyebrow')}
-            </p>
-            <h2 className="font-display-heading mt-3 text-4xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-5xl">
-              {t('trainersTitle')}
-            </h2>
-          </div>
+  const drag = useRef({ active: false, startX: 0, startLeft: 0 });
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollByAmount('prev')}
-              aria-label="Previous coaches"
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByAmount('next')}
-              aria-label="Next coaches"
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5 rtl:rotate-180" />
-            </button>
-          </div>
-        </div>
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const rail = railRef.current;
+    if (!rail) return;
+    drag.current = { active: true, startX: event.clientX, startLeft: rail.scrollLeft };
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rail = railRef.current;
+    if (!drag.current.active || !rail) return;
+    rail.scrollLeft = drag.current.startLeft - (event.clientX - drag.current.startX);
+  };
+
+  const endDrag = () => {
+    drag.current.active = false;
+  };
+
+  const arrowClass =
+    'flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-black';
+
+  return (
+    <section id="trainers-carousel" className="overflow-hidden py-24 sm:py-40">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
+          {t('trainersEyebrow')}
+        </p>
+        <h2
+          data-heading
+          className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
+        >
+          {t('trainersTitle')}
+        </h2>
 
         <div
           ref={railRef}
-          className="mt-10 flex gap-6 overflow-x-auto pb-4 scroll-smooth"
+          onScroll={handleScroll}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+          className="no-scrollbar -mx-4 mt-12 flex cursor-grab gap-8 overflow-x-auto active:cursor-grabbing px-4 pb-6 sm:-mx-6 sm:px-6"
         >
           {trainers.map((trainer) => (
-            <article
+            <GlowCard
               key={trainer.id}
-              className="w-80 shrink-0 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+              data-reveal-card
+              className="w-[19rem] shrink-0 select-none sm:w-[26rem]"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#141418]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#141418]">
                 {trainer.usePortraitPhoto ? (
                   <Image
                     src={SITE_IMAGES[trainer.photoKey ?? 'trainer']}
                     alt={pickLocalized(trainer.name, locale)}
                     fill
-                    sizes="320px"
+                    sizes="(min-width: 640px) 416px, 304px"
                     referrerPolicy="no-referrer"
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col justify-between p-6">
+                  <div className="flex h-full w-full flex-col justify-between p-8">
                     <span className="font-mono text-xs text-[#A1A1AA]">
                       {trainer.experienceYears}Y EXPERIENCE
                     </span>
                     <span
-                      className="font-display-heading text-7xl font-extrabold tracking-tighter"
+                      className="font-display-heading text-9xl font-extrabold tracking-tighter"
                       style={{ color: trainer.accentHue }}
                     >
                       {trainer.initials}
@@ -94,24 +123,56 @@ export function TrainersCarousel() {
                     </div>
                   </div>
                 )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-8 text-white">
+                  <p className="text-xs font-semibold uppercase text-[var(--accent-primary)]">
+                    {pickLocalized(trainer.role, locale)}
+                  </p>
+                  <h3 className="font-display-heading mt-1 text-3xl font-bold">
+                    {pickLocalized(trainer.name, locale)}
+                  </h3>
+                </div>
               </div>
-
-              <div className="p-6">
-                <p className="text-xs font-medium text-[var(--accent-text)]">
-                  {pickLocalized(trainer.role, locale)}
-                </p>
-                <h3 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
-                  {pickLocalized(trainer.name, locale)}
-                </h3>
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
+              <div className="p-8">
+                <p className="text-xs font-medium text-[var(--text-muted)]">
                   {pickLocalized(trainer.specialty, locale)} · {trainer.certifications.join(' / ')}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
                   {pickLocalized(trainer.bio, locale)}
                 </p>
               </div>
-            </article>
+            </GlowCard>
           ))}
+        </div>
+
+        <div className="relative z-10 mt-6 flex items-center gap-6">
+          <div
+            className="h-[3px] flex-1 overflow-hidden rounded-full bg-[var(--border-hairline)]"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full origin-left rounded-full bg-[var(--accent-primary)] transition-[width] duration-300 rtl:origin-right"
+              style={{ width: `${Math.max(0.12, progress) * 100}%` }}
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollByAmount('prev')}
+              aria-label="Previous coaches"
+              className={arrowClass}
+            >
+              <ArrowLeft className="h-5 w-5 rtl:-scale-x-100" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount('next')}
+              aria-label="Next coaches"
+              className={arrowClass}
+            >
+              <ArrowRight className="h-5 w-5 rtl:-scale-x-100" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

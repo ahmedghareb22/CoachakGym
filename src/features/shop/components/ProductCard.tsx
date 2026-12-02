@@ -1,5 +1,6 @@
 'use client';
 
+import { GlowCard } from '@/components/ui/GlowCard';
 import { useState } from 'react';
 import { Heart, Plus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -52,13 +53,13 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article
+    <GlowCard
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 transition-transform duration-200 hover:-translate-y-0.5"
+      className="flex flex-col justify-between p-5"
     >
       <Link href={`/shop/${product.slug}`} className="block">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#141418]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[#141418]">
           <ProductVisual
             kind={hovered ? product.secondaryVisualKind : product.visualKind}
             imageUrl={hovered ? secondaryImage : primaryImage}
@@ -87,7 +88,7 @@ export function ProductCard({ product }: ProductCardProps) {
               </>
             )}
           </div>
-          <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)] line-clamp-1">
+          <h3 className="mt-2 font-display-heading text-xl font-bold text-[var(--text-primary)] line-clamp-1">
             {productName}
           </h3>
           <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
@@ -117,6 +118,6 @@ export function ProductCard({ product }: ProductCardProps) {
           <span>{t('quickAdd')}</span>
         </button>
       </div>
-    </article>
+    </GlowCard>
   );
 }

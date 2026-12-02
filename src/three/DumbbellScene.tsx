@@ -79,8 +79,9 @@ export function DumbbellScene() {
 
   return (
     <>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
         <Canvas
+          style={{ pointerEvents: 'none' }}
           dpr={isMobile ? [1, 1.35] : [1, 1.75]}
           camera={{ position: [0, 0, 4.6], fov: 36 }}
           gl={{

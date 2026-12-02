@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { createDumbbellMaterials } from './materials';
-import type { DumbbellMotionTarget } from './useDumbbellTimeline';
+import { resolveDumbbellDock, type DumbbellMotionTarget } from './useDumbbellTimeline';
 
 interface DumbbellProps {
   isDark: boolean;
@@ -39,13 +39,7 @@ function createBeveledPlateGeometry(
   return geo;
 }
 
-export function Dumbbell({
-  isDark,
-  isMobile,
-  targetRef,
-  pointerRef,
-  onRepTrigger,
-}: DumbbellProps) {
+export function Dumbbell({ isDark, isMobile, targetRef, pointerRef, onRepTrigger }: DumbbellProps) {
   const rootRef = useRef<THREE.Group>(null);
   const leftInnerRef = useRef<THREE.Group>(null);
   const leftOuterRef = useRef<THREE.Group>(null);
@@ -54,7 +48,7 @@ export function Dumbbell({
   const accentMatsRef = useRef<Array<THREE.MeshStandardMaterial | null>>([]);
   const repImpulseRef = useRef(0);
 
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const segments = isMobile ? 24 : 44;
 
   const materials = useMemo(() => createDumbbellMaterials(isDark), [isDark]);
@@ -125,6 +119,16 @@ export function Dumbbell({
     return () => window.removeEventListener('pointerdown', handlePointerDown);
   }, [camera, onRepTrigger]);
 
+  const landedForRef = useRef(0);
+
+  useEffect(
+    () => () => {
+      delete document.body.dataset.dumbbellActive;
+      delete document.body.dataset.dumbbellLanded;
+    },
+    []
+  );
+
   useFrame((state, delta) => {
     const root = rootRef.current;
     if (!root) return;
@@ -146,30 +150,58 @@ export function Dumbbell({
     const pointerTiltY = pointerRef.current.x * 0.24;
     const pointerTiltX = -pointerRef.current.y * 0.16;
 
-    root.position.x = THREE.MathUtils.damp(root.position.x, target.x, 5.5, dt);
-    root.position.y = THREE.MathUtils.damp(
-      root.position.y,
-      target.y + idleFloatY + repCurl,
-      5.5,
-      dt
-    );
+    let tx = target.x;
+    let ty = target.y;
+    let dockScale = target.scale;
+    let landed = false;
+    let hidden = false;
+    const compact = isMobile || window.innerWidth < 1024;
+    {
+      const cam = camera as THREE.PerspectiveCamera;
+      const halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z;
+      const dock = resolveDumbbellDock(
+        halfH * (size.width / size.height),
+        halfH,
+        document.documentElement.dir === 'rtl',
+        compact
+      );
+      tx = dock.x;
+      ty = dock.y;
+      dockScale = dock.scale;
+      landed = dock.landed && !compact;
+      hidden = dock.hidden;
+    }
+
+    // Landing: hold the pose for a beat, then hand over to the static image in the CTA section.
+    landedForRef.current = hidden ? 1 : landed ? landedForRef.current + dt : 0;
+    document.body.dataset.dumbbellActive = compact ? 'false' : 'true';
+    document.body.dataset.dumbbellLanded = landedForRef.current > 0.6 ? 'true' : 'false';
+    const handedOver = hidden || landedForRef.current > 0.9;
+
+    root.position.x = THREE.MathUtils.damp(root.position.x, tx, 4, dt);
+    root.position.y = THREE.MathUtils.damp(root.position.y, ty + idleFloatY + repCurl, 4, dt);
     root.position.z = THREE.MathUtils.damp(root.position.z, target.z, 5.5, dt);
 
     root.rotation.x = THREE.MathUtils.damp(
       root.rotation.x,
-      target.rx + pointerTiltX + Math.sin(elapsed * 0.7) * 0.05,
+      landed ? 0.06 : target.rx + pointerTiltX + Math.sin(elapsed * 0.7) * 0.05,
       5,
       dt
     );
     root.rotation.y = THREE.MathUtils.damp(
       root.rotation.y,
-      target.ry + pointerTiltY + elapsed * 0.18 + repSpin,
+      landed ? 0 : target.ry + pointerTiltY + Math.sin(elapsed * 0.45) * 0.3 + repSpin,
       5,
       dt
     );
-    root.rotation.z = THREE.MathUtils.damp(root.rotation.z, target.rz, 5, dt);
+    root.rotation.z = THREE.MathUtils.damp(root.rotation.z, landed ? 0 : target.rz, 5, dt);
 
-    const nextScale = THREE.MathUtils.damp(root.scale.x, target.scale, 5.5, dt);
+    const nextScale = THREE.MathUtils.damp(
+      root.scale.x,
+      handedOver ? 0.001 : dockScale,
+      handedOver ? 9 : 4,
+      dt
+    );
     root.scale.setScalar(nextScale);
 
     const ex = target.explode;
@@ -181,25 +213,25 @@ export function Dumbbell({
     ) {
       leftInnerRef.current.position.x = THREE.MathUtils.damp(
         leftInnerRef.current.position.x,
-        -0.56 - ex * 0.28,
+        -0.56 - ex * 0.1,
         6,
         dt
       );
       leftOuterRef.current.position.x = THREE.MathUtils.damp(
         leftOuterRef.current.position.x,
-        -0.75 - ex * 0.62,
+        -0.75 - ex * 0.14,
         6,
         dt
       );
       rightInnerRef.current.position.x = THREE.MathUtils.damp(
         rightInnerRef.current.position.x,
-        0.56 + ex * 0.28,
+        0.56 + ex * 0.1,
         6,
         dt
       );
       rightOuterRef.current.position.x = THREE.MathUtils.damp(
         rightOuterRef.current.position.x,
-        0.75 + ex * 0.62,
+        0.75 + ex * 0.14,
         6,
         dt
       );
@@ -252,7 +284,11 @@ export function Dumbbell({
 
       <group ref={leftInnerRef} position={[-0.56, 0, 0]}>
         <mesh geometry={geometries.innerPlate} material={materials.urethanePlate} />
-        <mesh position={[-0.08, 0, 0]} geometry={geometries.rimBand} material={materials.chamferRim} />
+        <mesh
+          position={[-0.08, 0, 0]}
+          geometry={geometries.rimBand}
+          material={materials.chamferRim}
+        />
       </group>
 
       <group ref={leftOuterRef} position={[-0.75, 0, 0]}>
@@ -274,7 +310,11 @@ export function Dumbbell({
 
       <group ref={rightInnerRef} position={[0.56, 0, 0]}>
         <mesh geometry={geometries.innerPlate} material={materials.urethanePlate} />
-        <mesh position={[0.08, 0, 0]} geometry={geometries.rimBand} material={materials.chamferRim} />
+        <mesh
+          position={[0.08, 0, 0]}
+          geometry={geometries.rimBand}
+          material={materials.chamferRim}
+        />
       </group>
 
       <group ref={rightOuterRef} position={[0.75, 0, 0]}>
