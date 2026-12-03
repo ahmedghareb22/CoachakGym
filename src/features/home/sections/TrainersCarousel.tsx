@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { SITE_IMAGES } from '@/data/assets';
 import { trainers } from '@/data/trainers';
+import { Reveal } from '@/components/motion/Reveal';
 import { GlowCard } from '@/components/ui/GlowCard';
 import { pickLocalized } from '@/lib/utils';
 import type { Locale } from '@/types';
@@ -67,20 +68,22 @@ export function TrainersCarousel() {
   };
 
   const arrowClass =
-    'flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-black';
+    'flex h-11 w-11 sm:h-14 sm:w-14 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-black';
 
   return (
-    <section id="trainers-carousel" className="overflow-hidden py-24 sm:py-40">
+    <section id="trainers-carousel" className="overflow-hidden py-20 sm:py-32 lg:py-40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
-          {t('trainersEyebrow')}
-        </p>
-        <h2
-          data-heading
-          className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
-        >
-          {t('trainersTitle')}
-        </h2>
+        <Reveal>
+          <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
+            {t('trainersEyebrow')}
+          </p>
+          <h2
+            data-heading
+            className="font-display-heading mt-3 text-[clamp(2.1rem,5vw,4.5rem)] leading-[0.95] font-bold uppercase tracking-tight text-balance text-[var(--text-primary)]"
+          >
+            {t('trainersTitle')}
+          </h2>
+        </Reveal>
 
         <div
           ref={railRef}
@@ -89,13 +92,13 @@ export function TrainersCarousel() {
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerLeave={endDrag}
-          className="no-scrollbar -mx-4 mt-12 flex cursor-grab gap-8 overflow-x-auto active:cursor-grabbing px-4 pb-6 sm:-mx-6 sm:px-6"
+          className="no-scrollbar -mx-4 mt-10 sm:mt-12 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto active:cursor-grabbing px-4 pb-6 sm:-mx-6 sm:gap-7 sm:px-6 lg:snap-none lg:gap-8"
         >
           {trainers.map((trainer) => (
             <GlowCard
               key={trainer.id}
               data-reveal-card
-              className="w-[19rem] shrink-0 select-none sm:w-[26rem]"
+              className="w-[17.5rem] shrink-0 snap-start select-none sm:w-[22rem] lg:w-[26rem]"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#141418]">
                 {trainer.usePortraitPhoto ? (
@@ -103,17 +106,17 @@ export function TrainersCarousel() {
                     src={SITE_IMAGES[trainer.photoKey ?? 'trainer']}
                     alt={pickLocalized(trainer.name, locale)}
                     fill
-                    sizes="(min-width: 640px) 416px, 304px"
+                    sizes="(min-width: 1024px) 416px, (min-width: 640px) 352px, 280px"
                     referrerPolicy="no-referrer"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col justify-between p-8">
+                  <div className="flex h-full w-full flex-col justify-between p-6 sm:p-8">
                     <span className="font-mono text-xs text-[#A1A1AA]">
                       {trainer.experienceYears}Y EXPERIENCE
                     </span>
                     <span
-                      className="font-display-heading text-9xl font-extrabold tracking-tighter"
+                      className="font-display-heading text-8xl sm:text-9xl font-extrabold tracking-tighter"
                       style={{ color: trainer.accentHue }}
                     >
                       {trainer.initials}
@@ -124,20 +127,20 @@ export function TrainersCarousel() {
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-8 text-white">
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
                   <p className="text-xs font-semibold uppercase text-[var(--accent-primary)]">
                     {pickLocalized(trainer.role, locale)}
                   </p>
-                  <h3 className="font-display-heading mt-1 text-3xl font-bold">
+                  <h3 className="font-display-heading mt-1 text-2xl sm:text-3xl font-bold">
                     {pickLocalized(trainer.name, locale)}
                   </h3>
                 </div>
               </div>
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
                 <p className="text-xs font-medium text-[var(--text-muted)]">
                   {pickLocalized(trainer.specialty, locale)} · {trainer.certifications.join(' / ')}
                 </p>
-                <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
                   {pickLocalized(trainer.bio, locale)}
                 </p>
               </div>

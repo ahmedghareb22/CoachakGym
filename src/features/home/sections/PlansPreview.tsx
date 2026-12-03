@@ -41,12 +41,12 @@ export function PlansPreview() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-3">
+        <div className="mt-10 sm:mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {previewTiers.map((tier) => (
             <GlowCard
               key={tier.id}
               data-reveal-card
-              className={`flex lg:min-h-[30rem] flex-col justify-between p-8 sm:p-10 ${
+              className={`flex lg:min-h-[30rem] flex-col justify-between p-6 sm:p-8 lg:p-10 ${
                 tier.recommended ? 'border-[var(--accent-primary)]' : ''
               }`}
             >

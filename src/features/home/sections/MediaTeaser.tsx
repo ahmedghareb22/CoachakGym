@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { SITE_IMAGES } from '@/data/assets';
+import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
 import type { Locale } from '@/types';
 
@@ -16,7 +17,7 @@ export function MediaTeaser() {
     <section className="py-20 sm:py-28 lg:py-40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-          <div className="min-w-0 flex-1 basis-[26rem]">
+          <Reveal className="min-w-0 flex-1 basis-full sm:basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('mediaEyebrow')}
             </p>
@@ -26,7 +27,7 @@ export function MediaTeaser() {
             >
               {t('mediaTitle')}
             </h2>
-          </div>
+          </Reveal>
 
           <Link href="/media">
             <Button variant="outline">
@@ -36,7 +37,7 @@ export function MediaTeaser() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-12">
+        <div className="mt-10 sm:mt-14 grid gap-6 md:grid-cols-12 md:gap-8">
           <Link
             href="/media"
             data-reveal-card
@@ -55,9 +56,9 @@ export function MediaTeaser() {
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-            <div className="absolute inset-x-8 bottom-8 text-white">
+            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-white">
               <p className="text-xs font-medium text-[#C6FF3D]">01 · STRENGTH FLOOR</p>
-              <p className="mt-1 font-display-heading text-2xl font-bold">
+              <p className="mt-1 font-display-heading text-xl sm:text-2xl font-bold">
                 {locale === 'ar'
                   ? 'منصات الرفع ومضمار السرعة'
                   : '40m Sprint Lane & Calibrated Bays'}
@@ -83,9 +84,9 @@ export function MediaTeaser() {
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-            <div className="absolute inset-x-8 bottom-8 text-white">
+            <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8 text-white">
               <p className="text-xs font-medium text-[#C6FF3D]">02 · RECOVERY SUITE</p>
-              <p className="mt-1 font-display-heading text-2xl font-bold">
+              <p className="mt-1 font-display-heading text-xl sm:text-2xl font-bold">
                 {locale === 'ar' ? 'حمامات البازلت الباردة والساونا' : '4°C Plunge & Cedar Sauna'}
               </p>
             </div>

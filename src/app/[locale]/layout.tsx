@@ -1,9 +1,21 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Barlow_Condensed, Cairo, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from 'next-themes';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '@fontsource/cairo/800.css';
 import { routing } from '@/i18n/routing';
 import { siteConfig, getSiteUrl } from '@/data/site.config';
 import { buildOrganizationJsonLd } from '@/lib/seo';
@@ -15,33 +27,6 @@ import { CustomCursor } from '@/components/motion/CustomCursor';
 import { StorefrontChrome } from '@/components/layout/StorefrontChrome';
 import '@/styles/globals.css';
 
-const displayFont = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const monoFont = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const arabicFont = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-arabic',
-  display: 'swap',
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -84,15 +69,10 @@ export default async function LocaleLayout({
   const dir = typedLocale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html
-      lang={typedLocale}
-      dir={dir}
-      suppressHydrationWarning
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} ${arabicFont.variable}`}
-    >
+    <html lang={typedLocale} dir={dir} suppressHydrationWarning>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         <JsonLd data={buildOrganizationJsonLd(typedLocale)} />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="coachak-theme">
           <NextIntlClientProvider locale={typedLocale} messages={messages}>
             <SmoothScroll />
             <CustomCursor />

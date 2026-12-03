@@ -30,7 +30,7 @@ export function StickyShopPill() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.22 }}
-          className="fixed bottom-5 end-5 z-30 hidden sm:block"
+          className="fixed bottom-5 end-5 z-40 hidden sm:block"
         >
           <Link
             href="/shop"

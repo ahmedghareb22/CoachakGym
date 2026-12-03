@@ -99,7 +99,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
 
         {/* Purchase Module */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 space-y-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <div className="space-y-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:sticky lg:top-24">
             <div>
               <div className="flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
                 <span className="uppercase">{product.category}</span>
@@ -178,7 +178,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
             </div>
 
             {/* Quantity & Add to Cart */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <div className="inline-flex h-12 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
                 <button
                   type="button"
@@ -201,7 +201,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                 </button>
               </div>
 
-              <Button onClick={handleAdd} size="lg" className="flex-1">
+              <Button onClick={handleAdd} size="lg" className="min-w-[10.5rem] flex-1 px-5 sm:px-8">
                 {tCommon('addToCart')}
               </Button>
 
@@ -209,7 +209,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
                 type="button"
                 onClick={() => toggleWishlist(product.id)}
                 aria-label="Toggle wishlist"
-                className="flex h-12 w-12 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] cursor-pointer"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] cursor-pointer"
               >
                 <Heart className={`h-5 w-5 ${isSaved ? 'fill-[var(--accent-primary)] text-[var(--accent-primary)]' : ''}`} />
               </button>
@@ -222,9 +222,9 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
               </h2>
               <dl className="mt-3 divide-y divide-[var(--border-hairline)] text-sm">
                 {product.specs.map((spec) => (
-                  <div key={spec.label.en} className="flex items-center justify-between py-2.5">
+                  <div key={spec.label.en} className="flex items-center justify-between gap-4 py-2.5">
                     <dt className="text-[var(--text-secondary)]">{pickLocalized(spec.label, locale)}</dt>
-                    <dd className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
+                    <dd className="text-end font-mono font-medium tabular-nums text-[var(--text-primary)]">
                       {pickLocalized(spec.value, locale)}
                     </dd>
                   </div>
@@ -240,7 +240,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
         <h2 className="font-display-heading text-3xl font-bold uppercase text-[var(--text-primary)]">
           {t('relatedTitle')}
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <ProductCard key={item.id} product={item} />
           ))}

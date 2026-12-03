@@ -60,7 +60,7 @@ export function FindYourPlanQuiz() {
             <p className="text-xs font-semibold uppercase text-[var(--text-muted)]">
               {locale === 'ar' ? '٢. هل تفضل استخدام الساونا وحمامات الثلج؟' : '02. Contrast Recovery Suite (Plunge & Sauna)?'}
             </p>
-            <div className="mt-2 flex gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {(['yes', 'no'] as const).map((opt) => (
                 <button
                   key={opt}
@@ -82,7 +82,7 @@ export function FindYourPlanQuiz() {
             <p className="text-xs font-semibold uppercase text-[var(--text-muted)]">
               {locale === 'ar' ? '٣. هل ترغب في تدريب فردي شهري؟' : '03. Dedicated 1-on-1 Coaching Sessions?'}
             </p>
-            <div className="mt-2 flex gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {(['yes', 'no'] as const).map((opt) => (
                 <button
                   key={opt}

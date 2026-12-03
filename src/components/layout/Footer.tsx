@@ -58,7 +58,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:col-span-3">
+          <div className="grid grid-cols-2 gap-6 lg:col-span-3">
             <div className="flex flex-col gap-2.5">
               {footerNavItems.slice(0, 3).map((item) => (
                 <Link
@@ -85,7 +85,7 @@ export function Footer() {
 
           <div className="lg:col-span-4">
             <p className="text-sm font-semibold text-[var(--text-primary)]">{t('newsletterTitle')}</p>
-            <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
+            <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
               <input
                 type="email"
                 required
@@ -93,9 +93,9 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t('newsletterPlaceholder')}
                 aria-label={t('newsletterPlaceholder')}
-                className="h-11 flex-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+                className="h-11 min-w-0 flex-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               />
-              <Button type="submit" disabled={status === 'loading'}>
+              <Button type="submit" disabled={status === 'loading'} className="w-full sm:w-auto">
                 {status === 'done' ? t('newsletterDone') : t('newsletterSubmit')}
               </Button>
             </form>

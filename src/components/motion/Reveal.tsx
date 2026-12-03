@@ -37,6 +37,7 @@ export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) 
           trigger: el,
           start: 'top 88%',
           once: true,
+          refreshPriority: -1,
         },
       });
     },

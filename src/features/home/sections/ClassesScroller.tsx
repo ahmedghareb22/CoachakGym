@@ -45,8 +45,12 @@ export function ClassesScroller() {
             pin: true,
             scrub: 0.7,
             invalidateOnRefresh: true,
+            refreshPriority: 1,
           },
         });
+
+        const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => cancelAnimationFrame(raf);
       });
 
       return () => mm.revert();
@@ -62,7 +66,7 @@ export function ClassesScroller() {
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-          <div className="min-w-0 flex-1 basis-[26rem]">
+          <div className="min-w-0 flex-1 basis-full sm:basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('classesEyebrow')}
             </p>
@@ -84,28 +88,28 @@ export function ClassesScroller() {
 
         <div
           ref={trackRef}
-          className="no-scrollbar mt-10 flex gap-8 overflow-x-auto pb-6 lg:overflow-visible"
+          className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 sm:-mx-6 sm:gap-7 sm:px-6 lg:mx-0 lg:snap-none lg:gap-8 lg:overflow-visible lg:px-0"
         >
           {gymClasses.map((cls, idx) => (
             <GlowCard
               key={cls.id}
-              className="flex min-h-[24rem] w-[19rem] shrink-0 flex-col justify-between p-8 sm:w-[26rem] sm:p-10"
+              className="flex min-h-[21rem] w-[17.5rem] shrink-0 snap-start flex-col justify-between p-6 sm:min-h-[24rem] sm:w-[23rem] sm:p-8 lg:w-[26rem] lg:p-10"
             >
-              <span className="outline-num font-display-heading pointer-events-none absolute -end-2 -top-6 text-[11rem] leading-none font-extrabold select-none">
+              <span className="outline-num font-display-heading pointer-events-none absolute -end-2 -top-5 text-[8.5rem] leading-none font-extrabold select-none sm:-top-6 sm:text-[11rem]">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div className="relative">
                 <span className="inline-block rounded-full border border-[var(--accent-primary)] px-3 py-1 text-xs font-semibold uppercase text-[var(--accent-text)]">
                   {cls.discipline}
                 </span>
-                <h3 className="font-display-heading mt-16 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
+                <h3 className="font-display-heading mt-12 text-2xl font-bold leading-tight text-[var(--text-primary)] sm:mt-16 sm:text-3xl lg:text-4xl">
                   {pickLocalized(cls.title, locale)}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
                   {pickLocalized(cls.description, locale)}
                 </p>
               </div>
-              <div className="relative mt-8 flex items-center gap-3 border-t border-[var(--border-hairline)] pt-5 text-sm font-medium text-[var(--text-muted)] tabular-nums">
+              <div className="relative mt-6 sm:mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--border-hairline)] pt-4 sm:pt-5 text-xs sm:text-sm font-medium text-[var(--text-muted)] tabular-nums">
                 <span>{cls.durationMinutes} min</span>
                 <span aria-hidden="true">·</span>
                 <span>{cls.caloriesEstimate} kcal</span>

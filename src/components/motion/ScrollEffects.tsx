@@ -25,7 +25,11 @@ export function ScrollEffects() {
         gsap.fromTo(
           el,
           { yPercent: -speed * 100 },
-          { yPercent: speed * 100, ease: 'none', scrollTrigger: { trigger: el, scrub: true } }
+          {
+            yPercent: speed * 100,
+            ease: 'none',
+            scrollTrigger: { trigger: el, scrub: true, refreshPriority: -1 },
+          }
         );
       });
 
@@ -40,7 +44,13 @@ export function ScrollEffects() {
             opacity: 1,
             duration: 1,
             ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            clearProps: 'clipPath,transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+              refreshPriority: -1,
+            },
           }
         );
       });
@@ -66,6 +76,9 @@ export function ScrollEffects() {
             stagger: 0.12,
           }),
       });
+
+      const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => cancelAnimationFrame(raf);
     },
     { dependencies: [reduced] }
   );

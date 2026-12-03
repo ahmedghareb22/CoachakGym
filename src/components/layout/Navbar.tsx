@@ -37,22 +37,22 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-5 sm:px-6 lg:gap-8 lg:px-8">
           {/* Zone 1: Single clean wordmark */}
           <Link
             href="/"
-            className="font-display-heading text-2xl font-extrabold tracking-tight uppercase text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+            className="font-display-heading text-xl sm:text-2xl font-extrabold tracking-tight uppercase text-[var(--text-primary)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
           >
             {siteConfig.name}
           </Link>
 
           {/* Zone 2: 5 concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7" aria-label="Primary navigation">
             {primaryNavItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
-                className="text-sm font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:underline whitespace-nowrap shrink-0"
+                className="text-xs lg:text-sm font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:underline whitespace-nowrap shrink-0"
               >
                 {pickLocalized(item.label, locale)}
               </Link>
@@ -60,14 +60,14 @@ export function Navbar() {
           </nav>
 
           {/* Zone 3: Utility triggers + 1 primary CTA */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher />
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`${t('cart')} (${totalCount})`}
-              className="relative flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+              className="relative flex h-10 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="font-mono tabular-nums">{totalCount}</span>
@@ -81,7 +81,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t('menu')}
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-primary)] md:hidden cursor-pointer shrink-0"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-primary)] md:hidden cursor-pointer shrink-0"
             >
               <Menu className="h-5 w-5" />
             </button>

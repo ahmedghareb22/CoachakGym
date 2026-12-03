@@ -49,7 +49,10 @@ export async function getReadyDb(): Promise<AppDb | null> {
     })();
   }
 
-  const ok = await bootstrapPromise;
+  const ok = await Promise.race([
+    bootstrapPromise,
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 5000)),
+  ]);
   return ok ? db : null;
 }
 

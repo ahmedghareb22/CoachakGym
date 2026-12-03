@@ -65,7 +65,7 @@ export function MediaShowcase() {
           <h2 className="font-display-heading text-3xl font-bold uppercase text-[var(--text-primary)]">
             {t('featuredReel')}
           </h2>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {(['hero', 'strength', 'recovery'] as const).map((chapter, idx) => (
               <button
                 key={chapter}
@@ -96,11 +96,11 @@ export function MediaShowcase() {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-          <div className="absolute inset-x-6 bottom-6 flex items-center justify-between gap-4">
+          <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6 sm:bottom-6 sm:gap-4">
             <button
               type="button"
               onClick={() => setReelPlaying((p) => !p)}
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-[var(--accent-primary)] px-5 text-xs font-bold uppercase text-[var(--accent-ink)] cursor-pointer"
+              className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-md bg-[var(--accent-primary)] px-4 sm:px-5 text-xs font-bold uppercase text-[var(--accent-ink)] cursor-pointer"
             >
               {reelPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               <span>{reelPlaying ? 'Pause Film' : 'Play Architectural Tour'}</span>

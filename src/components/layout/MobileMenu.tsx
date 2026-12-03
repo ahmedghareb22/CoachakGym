@@ -27,7 +27,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-canvas)] p-6 md:hidden"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--bg-canvas)] p-5 sm:p-6 md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -46,13 +46,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </button>
           </div>
 
-          <nav className="flex flex-1 flex-col justify-center gap-5" aria-label="Mobile menu">
+          <nav className="flex flex-1 flex-col justify-center gap-4 py-6" aria-label="Mobile menu">
             {footerNavItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 onClick={onClose}
-                className="font-display-heading text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+                className="font-display-heading text-2xl font-bold uppercase tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)] sm:text-3xl"
               >
                 {pickLocalized(item.label, locale)}
               </Link>

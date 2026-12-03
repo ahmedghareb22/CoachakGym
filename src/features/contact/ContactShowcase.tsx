@@ -131,7 +131,7 @@ export function ContactShowcase() {
                 {errors.message && <p className="text-xs text-red-500">Required</p>}
               </div>
               <div className="sm:col-span-2 pt-2">
-                <Button type="submit" size="lg" disabled={submitting}>
+                <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
                   {t('send')}
                 </Button>
               </div>
@@ -154,8 +154,8 @@ export function ContactShowcase() {
               href={`mailto:${siteConfig.email}`}
               className="flex items-center gap-3 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-text)]"
             >
-              <Mail className="h-4 w-4 text-[var(--accent-text)]" />
-              <span>{siteConfig.email}</span>
+              <Mail className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+              <span className="min-w-0 break-all">{siteConfig.email}</span>
             </a>
             <a
               href={`https://wa.me/${siteConfig.whatsapp}`}

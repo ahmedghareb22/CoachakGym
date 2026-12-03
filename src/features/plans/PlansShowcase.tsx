@@ -173,7 +173,7 @@ export function PlansShowcase() {
           {t('comparisonTitle')}
         </h2>
         <div className="overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-          <table className="w-full text-start text-sm">
+          <table className="w-full min-w-[640px] text-start text-sm">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] text-xs uppercase text-[var(--text-muted)]">
                 <th className="p-4 text-start font-semibold">Feature</th>
@@ -249,7 +249,7 @@ export function PlansShowcase() {
         <h2 className="font-display-heading text-3xl font-bold uppercase text-[var(--text-primary)]">
           {t('addonsTitle')}
         </h2>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {planAddons.map((addon) => (
             <div
               key={addon.id}
@@ -339,7 +339,7 @@ export function PlansShowcase() {
                 </div>
 
                 <div className="sm:col-span-2 pt-2">
-                  <Button type="submit" size="lg" disabled={submitting}>
+                  <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
                     {t('selectPlan')}
                   </Button>
                 </div>

@@ -3,6 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
 import { ProductCard } from '@/features/shop/components/ProductCard';
 import type { Product } from '@/types';
@@ -22,7 +23,7 @@ export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
-          <div className="min-w-0 flex-1 basis-[26rem]">
+          <Reveal className="min-w-0 flex-1 basis-full sm:basis-[26rem]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-text)]">
               {t('shopEyebrow')}
             </p>
@@ -32,7 +33,7 @@ export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
             >
               {t('shopTitle')}
             </h2>
-          </div>
+          </Reveal>
 
           <Link href="/shop">
             <Button variant="outline">
@@ -42,7 +43,7 @@ export function ShopTeaser({ featuredProducts }: ShopTeaserProps) {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mt-10 sm:mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {featured.map((product) => (
             <div key={product.id} data-reveal-card>
               <ProductCard product={product} />

@@ -44,7 +44,7 @@ export function LocationsExplorer() {
                   : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'
               }`}
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase text-[var(--accent-text)]">
                     {pickLocalized(branch.district, locale)}
@@ -101,7 +101,7 @@ export function LocationsExplorer() {
       </div>
 
       <div className="lg:col-span-7">
-        <div className="sticky top-24">
+        <div className="lg:sticky lg:top-24">
           <ClientErrorBoundary fallback={null}>
             <DynamicLeafletMap
               branches={branches}

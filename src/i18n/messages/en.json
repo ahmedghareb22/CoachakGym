@@ -236,9 +236,18 @@
     "terms": "Terms"
   },
   "notFound": {
-    "title": "Page Not Found",
-    "copy": "The training page or product route you requested does not exist.",
-    "cta": "Return to Coachak Home"
+    "eyebrow": "404 · Off the Training Floor",
+    "title": "This Route Isn't Calibrated",
+    "copy": "The page, class, or gear item you are looking for has moved or does not exist. Jump back to the main floor or explore our clubs below.",
+    "cta": "Return Home",
+    "secondaryCta": "Browse Gear Store",
+    "quickTitle": "Popular Destinations",
+    "linkPlansTitle": "Memberships & Schedule",
+    "linkPlansDesc": "Compare tiers and weekly coached blocks.",
+    "linkShopTitle": "Coachak Gear Store",
+    "linkShopDesc": "Calibrated ironware and 480GSM apparel.",
+    "linkLocationsTitle": "Clubs & Recovery",
+    "linkLocationsDesc": "Explore Downtown, Westside, and Marina."
   },
   "admin": {
     "brandLabel": "Admin Console",

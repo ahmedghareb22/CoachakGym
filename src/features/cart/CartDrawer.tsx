@@ -129,7 +129,7 @@ export function CartDrawer() {
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex h-full w-full max-w-md flex-col border-s border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4 sm:px-6">
               <h2 className="font-display-heading text-xl font-bold uppercase tracking-tight text-[var(--text-primary)]">
                 {t('title')}
               </h2>
@@ -137,13 +137,13 @@ export function CartDrawer() {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close cart"
-                className="flex h-9 w-9 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
               {step === 'confirmed' ? (
                 <div className="flex flex-col items-start gap-4 py-8">
                   <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" />
@@ -204,7 +204,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 updateQuantity(item.productId, item.size, item.color, item.quantity - 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                              className="flex h-9 w-9 items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -217,7 +217,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 updateQuantity(item.productId, item.size, item.color, item.quantity + 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                              className="flex h-9 w-9 items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -287,7 +287,7 @@ export function CartDrawer() {
             </div>
 
             {items.length > 0 && step !== 'confirmed' && (
-              <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] p-6">
+              <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface-elevated)] p-5 sm:p-6">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-[var(--text-secondary)]">{t('subtotal')}</span>
                   <span className="font-mono text-lg font-bold tabular-nums text-[var(--text-primary)]">

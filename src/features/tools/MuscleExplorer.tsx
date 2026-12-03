@@ -88,8 +88,8 @@ export function MuscleExplorer() {
 
           <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
             {active.exercises.map((ex) => (
-              <div key={ex.name.en} className="flex items-center justify-between gap-4 py-3">
-                <div>
+              <div key={ex.name.en} className="flex flex-wrap items-center justify-between gap-2 py-3 sm:flex-nowrap sm:gap-4">
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">
                     {pickLocalized(ex.name, locale)}
                   </p>
@@ -99,7 +99,7 @@ export function MuscleExplorer() {
                 </div>
                 <Link
                   href={`/shop/${ex.equipmentSlug}`}
-                  className="text-xs font-semibold text-[var(--accent-text)] underline-offset-4 hover:underline whitespace-nowrap"
+                  className="shrink-0 text-xs font-semibold text-[var(--accent-text)] underline-offset-4 hover:underline whitespace-nowrap"
                 >
                   {locale === 'ar' ? 'المعدة المقترحة' : 'View Gear'}
                 </Link>

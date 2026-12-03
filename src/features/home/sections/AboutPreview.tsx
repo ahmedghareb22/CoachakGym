@@ -33,33 +33,33 @@ export function AboutPreview() {
               </p>
             </Reveal>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-3">
-              <GlowCard className="p-8 sm:p-10">
+            <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
+              <GlowCard className="p-6 lg:p-8">
                 <Counter
                   target={18500}
                   ringProgress={88}
-                  className="font-display-heading text-5xl font-bold text-[var(--text-primary)]"
+                  className="font-display-heading text-4xl font-bold text-[var(--text-primary)] lg:text-5xl"
                 />
                 <p className="mt-3 text-sm font-medium text-[var(--text-muted)]">
                   {t('aboutStat1Label')}
                 </p>
               </GlowCard>
-              <GlowCard className="p-8 sm:p-10">
+              <GlowCard className="p-6 lg:p-8">
                 <Counter
                   target={14}
                   ringProgress={72}
-                  className="font-display-heading text-5xl font-bold text-[var(--text-primary)]"
+                  className="font-display-heading text-4xl font-bold text-[var(--text-primary)] lg:text-5xl"
                 />
                 <p className="mt-3 text-sm font-medium text-[var(--text-muted)]">
                   {t('aboutStat2Label')}
                 </p>
               </GlowCard>
-              <GlowCard className="p-8 sm:p-10">
+              <GlowCard className="p-6 lg:p-8">
                 <Counter
                   target={96}
                   suffix="%"
                   ringProgress={96}
-                  className="font-display-heading text-5xl font-bold text-[var(--text-primary)]"
+                  className="font-display-heading text-4xl font-bold text-[var(--text-primary)] lg:text-5xl"
                 />
                 <p className="mt-3 text-sm font-medium text-[var(--text-muted)]">
                   {t('aboutStat3Label')}

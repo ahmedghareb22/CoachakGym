@@ -47,7 +47,7 @@ export function Hero() {
     <section
       ref={rootRef}
       id="hero"
-      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-black text-white"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-black text-white"
     >
       <div ref={bgRef} className="absolute inset-0 -z-20 will-change-transform">
         <Image
@@ -61,36 +61,41 @@ export function Hero() {
           priority
           sizes="100vw"
           referrerPolicy="no-referrer"
-          className="object-cover brightness-[.62]"
+          className="object-cover brightness-[.80]"
         />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-      <div className="absolute inset-y-0 end-0 -z-10 hidden w-1/2 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,.7),transparent_70%)] lg:block" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--bg-canvas)] via-black/55 to-black/70" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/25 to-transparent rtl:bg-gradient-to-l" />
+      <div className="absolute inset-y-0 end-0 -z-10 hidden w-1/2 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,.45),transparent_70%)] lg:block" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--bg-canvas)] via-black/30 to-black/45" />
 
-      <div ref={copyRef} className="mx-auto w-full max-w-[96rem] px-5 pt-28 sm:px-10">
-        <div className="grid items-end gap-6 lg:grid-cols-12">
+      <div
+        ref={copyRef}
+        className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-16 pb-6 sm:px-6 sm:pt-14 sm:pb-10 lg:px-8"
+      >
+        <div className="my-auto grid items-center gap-6 py-2 sm:py-4 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="text-sm font-semibold text-[var(--accent-primary)]">{t('eyebrow')}</p>
+            <p className="text-xs font-semibold tracking-widest uppercase text-[var(--accent-primary)] sm:text-sm">
+              {t('eyebrow')}
+            </p>
             <SplitText
               as="h1"
               text={t('headline')}
-              className="font-display-heading mt-4 text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.9] font-extrabold tracking-tight uppercase"
+              className="font-display-heading mt-3 sm:mt-4 text-[clamp(2.35rem,6.2vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight uppercase"
             />
-            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-white/80">
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-white/85">
               {t('subheadline')}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <MagneticButton>
                 <Link href="/plans">
-                  <Button size="lg">
+                  <Button size="lg" className="px-6 sm:px-8">
                     <span>{t('primaryCta')}</span>
                     <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
                   </Button>
                 </Link>
               </MagneticButton>
               <Link href="/shop">
-                <Button variant="outline" size="lg" className="border-white/40 text-white">
+                <Button variant="outline" size="lg" className="border-white/40 px-6 text-white sm:px-8">
                   {t('secondaryCta')}
                 </Button>
               </Link>
@@ -99,21 +104,20 @@ export function Hero() {
           <div
             data-dumbbell-anchor
             aria-hidden="true"
-            className="hidden min-h-[40vh] lg:col-span-4 lg:block"
+            className="hidden min-h-[38vh] lg:col-span-4 lg:block"
           />
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md md:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md md:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-black/35 p-4 sm:p-6">
+            <div key={stat.label} className="bg-black/40 p-4 sm:p-5">
               <p className="font-display-heading text-3xl font-bold tabular-nums sm:text-4xl">
                 {stat.value}
               </p>
-              <p className="mt-2 text-sm text-white/70">{stat.label}</p>
+              <p className="mt-1.5 text-xs text-white/75 sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>
-        <div className="h-8" />
       </div>
     </section>
   );
